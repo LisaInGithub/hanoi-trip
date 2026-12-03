@@ -936,6 +936,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 <h3>🍜 美食清單</h3>
 <ul>
 <li><a href="https://www.google.com/maps/search/?api=1&query=Pho%20Gia%20Truyen%2049%20Bat%20Dan%20Hanoi" target="_blank" rel="noopener">📍 Phở Gia Truyền Bát Đàn</a>：49 Bát Đàn，河內代表性的牛肉河粉，06:00–11:00、17:00–21:30，常排隊但很快</li>
+<li><a href="https://www.google.com/maps/search/?api=1&query=Huyen%20Huong%20Chicken%20Pho%2020%20Bao%20Khanh%20Hanoi" target="_blank" rel="noopener">📍 Huyền Hương 雞肉河粉</a>：20 Báo Khánh，06:30–21:00，有米其林推薦的雞肉河粉，湯頭清、用放養雞，價格比一般河粉稍高；12/24 早餐</li>
 <li><a href="https://www.google.com/maps/search/?api=1&query=Banh%20Mi%2025%20Hang%20Ca%20Hanoi" target="_blank" rel="noopener">📍 Bánh Mì 25</a>：25 Hàng Cá，07:00–21:00，法國麵包名店，就在同春夜市旁</li>
 <li><a href="https://www.google.com/maps/search/?api=1&query=Bun%20Cha%20Dac%20Kim%201%20Hang%20Manh%20Hanoi" target="_blank" rel="noopener">📍 Bún Chả Đắc Kim</a>：1 Hàng Mành，老字號烤肉米線，份量大、很擠、要併桌</li>
 <li><a href="https://www.google.com/maps/search/?api=1&query=Bun%20cha%20Coi%2057%20Nguyen%20Huu%20Huan%20Hanoi" target="_blank" rel="noopener">📍 Bún chả Cội</a>：57 Nguyễn Hữu Huân，還劍湖東邊，評價高、有套餐</li>
@@ -950,7 +951,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </main>
 
 <footer style="text-align:center;font-size:11px;color:var(--ink-soft);padding:8px 0 12px;">
-行程手冊 v1.8 ・ 更新於 2026-11-22 11:05（台北時間）
+行程手冊 v1.9 ・ 更新於 2026-12-03 22:40（台北時間）
 </footer>
 
 <script>
@@ -974,13 +975,14 @@ note:"第一天不要排太滿，抵達時間會受入境排隊影響"
 date:"12/24", iso:"2026-12-24", week:"四", title:"胡志明陵寢＋平安夜", loc:"胡志明陵寢・大教堂",
 tag:"巴亭", tagColor:"var(--seoul-deep)", hotel:"✅ Hanoi Le Chateau 樂沙托飯店（12/23–12/25）",
 maps:[
+{label:"Huyền Hương 雞肉河粉", query:"Huyen Huong Chicken Pho 20 Bao Khanh Hanoi"},
 {label:"胡志明陵寢入口（17 Ngọc Hà）", query:"17 Ngoc Ha Ba Dinh Hanoi"},
 {label:"一柱廟", query:"One Pillar Pagoda Hanoi"},
 {label:"河內大教堂", query:"St. Joseph's Cathedral Hanoi"}
 ],
 body:[
 {h:"上午", items:[
-"08:30 飯店附近吃早餐",
+"08:30 🍜 早餐：Huyền Hương 雞肉河粉（20 Báo Khánh，06:30 開，離飯店一兩百公尺）",
 "09:00 出門，叫 Grab 到「17 Ngọc Hà」排隊入口（約 10 分鐘）",
 "09:15 排隊（12 月平日 08:00–11:00，免費、不用買票）",
 "安檢 → 寄放大包包 → 排成一列入內瞻仰（裡面只走幾分鐘）",
@@ -1266,6 +1268,7 @@ const mapPoints = [
 {name:"Cerender Ceramics", day:"12/28", color:C.shop, kind:"eat", lat:21.0260762, lng:105.8507718, note:"手繪陶瓷，09:00–22:00", region:"hanoi", query:"Cerender Ceramics 11a Trang Thi Hanoi"},
 {name:"Lotte Mall West Lake", day:"12/27", color:C.shop, kind:"eat", lat:21.0759511, lng:105.812662, note:"百貨＋Lotte Mart，09:30–22:00", region:"hanoi", query:"Lotte Mall West Lake Hanoi"},
 {name:"Phở Bát Đàn", day:"早餐推薦", color:C.food, kind:"eat", lat:21.0336237, lng:105.8465147, note:"06:00–11:00、17:00–21:30", region:"hanoi", query:"Pho Gia Truyen 49 Bat Dan Hanoi"},
+{name:"Huyền Hương 雞肉河粉", day:"12/24 早餐", color:C.food, kind:"eat", lat:21.0301347, lng:105.8504545, note:"06:30–21:00，米其林推薦", region:"hanoi", query:"Huyen Huong Chicken Pho 20 Bao Khanh Hanoi"},
 {name:"Bánh Mì 25", day:"12/26", color:C.food, kind:"eat", lat:21.036113, lng:105.848577, note:"07:00–21:00", region:"hanoi", query:"Banh Mi 25 Hang Ca Hanoi"},
 {name:"Bún Chả Đắc Kim", day:"12/26", color:C.food, kind:"eat", lat:21.0322493, lng:105.8482095, note:"老字號烤肉米線", region:"hanoi", query:"Bun Cha Dac Kim 1 Hang Manh Hanoi"},
 {name:"Bún chả Cội", day:"12/23", color:C.food, kind:"eat", lat:21.0329742, lng:105.8546148, note:"湖東邊，有套餐", region:"hanoi", query:"Bun cha Coi 57 Nguyen Huu Huan Hanoi"},
@@ -1276,7 +1279,7 @@ const mapPoints = [
 
 const dayGroups = [
 {date:"12/23", title:"抵達河內", color:C.old, points:["內排國際機場 T2","還劍湖","玉山祠","Bún chả Cội","Café Giảng"]},
-{date:"12/24", title:"胡志明陵寢＋平安夜", color:C.badinh, points:["胡志明陵寢","一柱廟","河內大教堂","LaboOn","Cộng Cà Phê 大教堂"]},
+{date:"12/24", title:"胡志明陵寢＋平安夜", color:C.badinh, points:["Huyền Hương 雞肉河粉","胡志明陵寢","一柱廟","河內大教堂","LaboOn","Cộng Cà Phê 大教堂"]},
 {date:"12/25", title:"下龍灣 Day 1", color:C.bay, points:["下龍灣"]},
 {date:"12/26", title:"下龍灣 → 木偶戲", color:C.bay, points:["下龍灣","昇龍水上木偶劇院","同春夜市","Hàng Mã 聖誕街","Bánh Mì 25"]},
 {date:"12/27", title:"逛街購物日＋火車街", color:C.shop, points:["Lotte Mall West Lake","Star Kitchen 星廚","火車街","Hàng Da 市場","同春夜市"]},
