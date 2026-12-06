@@ -687,6 +687,12 @@ transition:opacity .2s, transform .2s;z-index:50;}
 .pocket-trip{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--sky-deep);padding:1px 8px;border-radius:10px;margin-top:5px;}
 .pocket-links{display:flex;gap:14px;margin-top:6px;font-size:12.5px;}
 .pocket-links a{color:var(--sky-deep);text-decoration:none;font-weight:600;}
+.pocket-hours{font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.5;}
+.pocket-hours .muted{color:var(--ink-soft);}
+.pocket-status{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;margin-left:4px;white-space:nowrap;}
+.pocket-status.open{background:rgba(30,90,68,.12);color:var(--sky-deep);}
+.pocket-status.soon{background:rgba(184,144,47,.16);color:#7A5E17;}
+.pocket-status.closed{background:rgba(29,41,34,.07);color:var(--ink-soft);}
 .pocket-item.checked .pocket-name{color:var(--ink-soft);text-decoration:line-through;}
 .pocket-item.checked{opacity:.75;}
 </style>
@@ -805,7 +811,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 
 <!-- ================= POCKET LIST ================= -->
 <section class="panel" id="panel-pocket">
-<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉推薦的美食、咖啡和購物點。⭐ 是 Google 評分（2026/12/6 查詢），括號是評論數。打勾記錄去過哪些。</div>
+<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉推薦的美食、咖啡和購物點。⭐ 是 Google 評分（2026/12/6 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
 <div class="pocket-filter">
 <button data-cat="all" class="active">全部</button>
 <button data-cat="food">🍜 美食</button>
@@ -1393,7 +1399,7 @@ pocketItems.forEach(p=>{
 if(p.trip || p.lat==null) return;
 const marker = L.circleMarker([p.lat, p.lng], {radius:7, color:'#C2477A', weight:3, fillColor:'#FBF7EE', fillOpacity:1}).addTo(tripMap);
 marker.bindPopup(
-`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a></div>`
+`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}${p.hours?`<div class="popup-note">🕒 ${p.hours}</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a></div>`
 );
 marker.regionTag = 'hanoi';
 marker.kindTag = 'pocket';
@@ -1634,43 +1640,68 @@ const packingList = makeChecklist(packingGroups, 'packingContainer', 'packingBad
 const pocketCatLabel = {food:'美食', cafe:'咖啡', shop:'購物'};
 const pocketItems = [
 // 美食
-{id:'f1', cat:'food', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條。06:00–21:00', lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
-{id:'f2', cat:'food', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜。只開 06:00–11:00、17:00–21:30', trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
-{id:'f3', cat:'food', name:'Phở Thìn Lò Đúc', zh:'爐鑄街 Thìn 河粉', desc:'招牌是大火快炒過的牛肉河粉，一碗約 10 萬越盾', warn:'找到的店家頁面評論很少，評分僅供參考', lat:21.0181509, lng:105.8553388, query:'Pho Thin 13 Lo Duc Hanoi'},
-{id:'f4', cat:'food', name:'Bún chả Hương Liên', zh:'香蓮烤肉米線', rating:4.1, count:'1.3 萬', desc:'歐巴馬吃過的那間，有「歐巴馬套餐」。08:00–20:00', warn:'離古街較遠，建議叫 Grab', lat:21.0181373, lng:105.8538926, query:'Bun Cha Huong Lien 24 Le Van Huu Hanoi'},
-{id:'f5', cat:'food', name:'Bún Chả Đắc Kim', zh:'德金烤肉米線', rating:3.9, count:'8,800', desc:'米其林推薦，份量大、要跟別人併桌。09:00–21:00', trip:'Bún Chả Đắc Kim', lat:21.0322493, lng:105.8482095, query:'Bun Cha Dac Kim 1 Hang Manh Hanoi'},
-{id:'f6', cat:'food', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'薑黃醃魚現場煎，加大量蒔蘿和蔥', warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca Thang Long 21 Duong Thanh Hanoi'},
-{id:'f7', cat:'food', name:'Chả Cá Lã Vọng', zh:'羅望烤魚', desc:'百年烤魚老店，河內烤魚的代表', warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca La Vong 14 Cha Ca Hanoi'},
-{id:'f8', cat:'food', name:'Bánh Mì 25', zh:'25 號法國麵包', rating:4.5, count:'1.8 萬', desc:'外酥內軟，選擇多，約 5 萬越盾。07:00–21:00', trip:'Bánh Mì 25', lat:21.036113, lng:105.848577, query:'Banh Mi 25 Hang Ca Hanoi'},
-{id:'f9', cat:'food', name:'Bánh Cuốn Bà Hoành', zh:'橫婆粉卷', rating:4.1, count:'2,700', desc:'越南蒸粉卷早餐，本地人很多。06:00–20:00', lat:21.0135762, lng:105.8495642, query:'Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi'},
-{id:'f10', cat:'food', name:'Bún Đậu Mắm Tôm Hàng Khay', zh:'盒街蝦醬炸豆腐米線', rating:3.8, count:'77', desc:'一大盤約 4 萬越盾，在巷子裡', warn:'蝦醬味道很重，不敢吃可以請老闆換醬', lat:21.025435, lng:105.8522245, query:'Bun Dau Hang Khay 27B Hang Khay Hanoi'},
-{id:'f11', cat:'food', name:'Xôi Yến', zh:'燕糯米飯', rating:4.0, count:'4,700', desc:'就在江咖啡旁邊，份量大，兩人分一份剛好。06:30–24:00', lat:21.0337304, lng:105.85452, query:'Xoi Yen 35B Nguyen Huu Huan Hanoi'},
-{id:'f12', cat:'food', name:'Kem Tràng Tiền', zh:'長錢冰淇淋', rating:4.4, count:'1.3 萬', desc:'1958 年老字號，便宜，吃的是氛圍。08:00–23:00', lat:21.0249439, lng:105.8546642, query:'Kem Trang Tien 44 Trang Tien Hanoi'},
+{id:'f1', cat:'food', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條', hours:'06:00–21:45（週一、四到 21:00）', sched:{all:[['06:00','21:45']],1:[['06:00','21:00']],4:[['06:00','21:00']]}, lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
+{id:'f2', cat:'food', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜', hours:'06:00–11:00、17:00–21:30', sched:{all:[['06:00','11:00'],['17:00','21:30']]}, trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
+{id:'f3', cat:'food', name:'Phở Thìn Lò Đúc', zh:'爐鑄街 Thìn 河粉', desc:'招牌是大火快炒過的牛肉河粉，一碗約 10 萬越盾', hours:'05:00–22:00', sched:{all:[['05:00','22:00']]}, warn:'找到的店家頁面評論很少，評分和時間僅供參考', lat:21.0181509, lng:105.8553388, query:'Pho Thin 13 Lo Duc Hanoi'},
+{id:'f4', cat:'food', name:'Bún chả Hương Liên', zh:'香蓮烤肉米線', rating:4.1, count:'1.3 萬', desc:'歐巴馬吃過的那間，有「歐巴馬套餐」', hours:'08:00–20:00', sched:{all:[['08:00','20:00']]}, warn:'離古街較遠，建議叫 Grab', lat:21.0181373, lng:105.8538926, query:'Bun Cha Huong Lien 24 Le Van Huu Hanoi'},
+{id:'f5', cat:'food', name:'Bún Chả Đắc Kim', zh:'德金烤肉米線', rating:3.9, count:'8,800', desc:'米其林推薦，份量大、要跟別人併桌', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, trip:'Bún Chả Đắc Kim', lat:21.0322493, lng:105.8482095, query:'Bun Cha Dac Kim 1 Hang Manh Hanoi'},
+{id:'f6', cat:'food', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'薑黃醃魚現場煎，加大量蒔蘿和蔥', hours:null, warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca Thang Long 21 Duong Thanh Hanoi'},
+{id:'f7', cat:'food', name:'Chả Cá Lã Vọng', zh:'羅望烤魚', desc:'百年烤魚老店，河內烤魚的代表', hours:null, warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca La Vong 14 Cha Ca Hanoi'},
+{id:'f8', cat:'food', name:'Bánh Mì 25', zh:'25 號法國麵包', rating:4.5, count:'1.8 萬', desc:'外酥內軟，選擇多，約 5 萬越盾', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, trip:'Bánh Mì 25', lat:21.036113, lng:105.848577, query:'Banh Mi 25 Hang Ca Hanoi'},
+{id:'f9', cat:'food', name:'Bánh Cuốn Bà Hoành', zh:'橫婆粉卷', rating:4.1, count:'2,700', desc:'越南蒸粉卷早餐，本地人很多', hours:'06:00–20:00', sched:{all:[['06:00','20:00']]}, lat:21.0135762, lng:105.8495642, query:'Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi'},
+{id:'f10', cat:'food', name:'Bún Đậu Mắm Tôm Hàng Khay', zh:'盒街蝦醬炸豆腐米線', rating:3.8, count:'77', desc:'一大盤約 4 萬越盾，在巷子裡', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, warn:'蝦醬味道很重，不敢吃可以請老闆換醬', lat:21.025435, lng:105.8522245, query:'Bun Dau Hang Khay 27B Hang Khay Hanoi'},
+{id:'f11', cat:'food', name:'Xôi Yến', zh:'燕糯米飯', rating:4.0, count:'4,700', desc:'就在江咖啡旁邊，份量大，兩人分一份剛好', hours:'06:30–24:00', sched:{all:[['06:30','24:00']]}, lat:21.0337304, lng:105.85452, query:'Xoi Yen 35B Nguyen Huu Huan Hanoi'},
+{id:'f12', cat:'food', name:'Kem Tràng Tiền', zh:'長錢冰淇淋', rating:4.4, count:'1.3 萬', desc:'1958 年老字號，便宜，吃的是氛圍', hours:'08:00–23:00', sched:{all:[['08:00','23:00']]}, lat:21.0249439, lng:105.8546642, query:'Kem Trang Tien 44 Trang Tien Hanoi'},
 // 咖啡
-{id:'c1', cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡。07:00–22:30', trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
-{id:'c2', cat:'cafe', name:'Cafe Đinh', zh:'丁咖啡', rating:4.6, count:'5,000', desc:'江咖啡家族開的，蛋咖啡約 3 萬越盾，要爬窄樓梯。07:00–22:00', lat:21.0320036, lng:105.8521694, query:'Cafe Dinh 13 Dinh Tien Hoang Hanoi'},
-{id:'c3', cat:'cafe', name:'Cafe Phố Cổ', zh:'古街咖啡', rating:4.3, count:'3,200', desc:'要穿過一間布店進去，頂樓看得到還劍湖。08:00–22:30', lat:21.0322129, lng:105.8510511, query:'Cafe Pho Co 11 Hang Gai Hanoi'},
-{id:'c4', cat:'cafe', name:'Loading T Café', zh:'法式老宅咖啡', rating:4.7, count:'1,900', desc:'法式殖民老宅，很好拍。08:00–18:00', warn:'只開到傍晚 6 點', lat:21.0305219, lng:105.8485013, query:'Loading T Cafe 8 Chan Cam Hanoi'},
-{id:'c5', cat:'cafe', name:'The Note Coffee', zh:'便利貼咖啡', rating:4.3, count:'7,100', desc:'整間貼滿留言便利貼，可以留一張；面向還劍湖。08:00–22:30', lat:21.0315927, lng:105.8508961, query:'The Note Coffee 64 Luong Van Can Hanoi'},
-{id:'c6', cat:'cafe', name:'Cộng Cà Phê', zh:'共咖啡（大教堂店）', rating:4.2, count:'1,900', desc:'招牌椰子咖啡，窗邊看得到大教堂。07:30–23:30', trip:'Cộng Cà Phê 大教堂', lat:21.0288138, lng:105.8496411, query:'Cong Cafe Nha Tho 27 Nha Tho Hanoi'},
-{id:'c7', cat:'cafe', name:'Tranquil Books & Coffee', zh:'書店咖啡', rating:4.7, count:'2,300', desc:'安靜、適合坐著看書，有 wifi。08:00–22:00', lat:21.0325127, lng:105.845655, query:'Tranquil Books Coffee 5 Nguyen Quang Bich Hanoi'},
-{id:'c8', cat:'cafe', name:'Hidden Gem Cafe', zh:'回收物裝潢咖啡', rating:4.8, count:'4,900', desc:'四層樓，用回收物裝潢，鹽咖啡、椰子咖啡都推。07:00–22:00', lat:21.0337446, lng:105.8551911, query:'Hidden Gem Cafe 1 Hang Mam Hanoi'},
-{id:'c9', cat:'cafe', name:'Hanoi House Cafe', zh:'大教堂景觀咖啡', rating:4.6, count:'690', desc:'陽台正對大教堂，白天也是調酒吧，10:00–18:00 有 7 折。10:00–24:00', lat:21.0291574, lng:105.8494567, query:'Hanoi House 47A Ly Quoc Su Hanoi'},
-{id:'c10', cat:'cafe', name:'Blackbird Coffee', zh:'黑鳥咖啡', rating:4.7, count:'1,200', desc:'自家烘豆，推椰子咖啡 Coconut Chunky Bird。07:00–21:00', lat:21.0303182, lng:105.8485126, query:'Blackbird Coffee 5 Chan Cam Hanoi'},
-{id:'c11', cat:'cafe', name:'All Day Coffee', zh:'全日咖啡', rating:4.7, count:'3,600', desc:'空間大、安靜，可以掃碼點餐。07:00–23:00', lat:21.0205794, lng:105.8483609, query:'All Day Coffee 37 Quang Trung Hanoi'},
-{id:'c12', cat:'cafe', name:'Reng Reng Café', zh:'叮鈴咖啡', rating:4.4, count:'900', desc:'精品咖啡，招牌 Bà Nà，約 4.5 萬越盾；店裡要保持安靜', warn:'週一（12/28）公休；平日只開 08:00–14:00，週末到 17:00', lat:21.0385455, lng:105.8450397, query:'Reng Reng Cafe 12B Ly Nam De Hanoi'},
+{id:'c1', cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
+{id:'c2', cat:'cafe', name:'Cafe Đinh', zh:'丁咖啡', rating:4.6, count:'5,000', desc:'江咖啡家族開的，蛋咖啡約 3 萬越盾，要爬窄樓梯', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, lat:21.0320036, lng:105.8521694, query:'Cafe Dinh 13 Dinh Tien Hoang Hanoi'},
+{id:'c3', cat:'cafe', name:'Cafe Phố Cổ', zh:'古街咖啡', rating:4.3, count:'3,200', desc:'要穿過一間布店進去，頂樓看得到還劍湖', hours:'08:00–22:30', sched:{all:[['08:00','22:30']]}, lat:21.0322129, lng:105.8510511, query:'Cafe Pho Co 11 Hang Gai Hanoi'},
+{id:'c4', cat:'cafe', name:'Loading T Café', zh:'法式老宅咖啡', rating:4.7, count:'1,900', desc:'法式殖民老宅，很好拍', hours:'08:00–18:00', sched:{all:[['08:00','18:00']]}, warn:'只開到傍晚 6 點', lat:21.0305219, lng:105.8485013, query:'Loading T Cafe 8 Chan Cam Hanoi'},
+{id:'c5', cat:'cafe', name:'The Note Coffee', zh:'便利貼咖啡', rating:4.3, count:'7,100', desc:'整間貼滿留言便利貼，可以留一張；面向還劍湖', hours:'週一～四 08:00–22:30、週五 08:00–23:00、週末 07:00–23:00', sched:{all:[['08:00','22:30']],5:[['08:00','23:00']],6:[['07:00','23:00']],0:[['07:00','23:00']]}, lat:21.0315927, lng:105.8508961, query:'The Note Coffee 64 Luong Van Can Hanoi'},
+{id:'c6', cat:'cafe', name:'Cộng Cà Phê', zh:'共咖啡（大教堂店）', rating:4.2, count:'1,900', desc:'招牌椰子咖啡，窗邊看得到大教堂', hours:'07:30–23:30', sched:{all:[['07:30','23:30']]}, trip:'Cộng Cà Phê 大教堂', lat:21.0288138, lng:105.8496411, query:'Cong Cafe Nha Tho 27 Nha Tho Hanoi'},
+{id:'c7', cat:'cafe', name:'Tranquil Books & Coffee', zh:'書店咖啡', rating:4.7, count:'2,300', desc:'安靜、適合坐著看書，有 wifi', hours:'08:00–22:00', sched:{all:[['08:00','22:00']]}, lat:21.0325127, lng:105.845655, query:'Tranquil Books Coffee 5 Nguyen Quang Bich Hanoi'},
+{id:'c8', cat:'cafe', name:'Hidden Gem Cafe', zh:'回收物裝潢咖啡', rating:4.8, count:'4,900', desc:'四層樓，用回收物裝潢，鹽咖啡、椰子咖啡都推', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, lat:21.0337446, lng:105.8551911, query:'Hidden Gem Cafe 1 Hang Mam Hanoi'},
+{id:'c9', cat:'cafe', name:'Hanoi House Cafe', zh:'大教堂景觀咖啡', rating:4.6, count:'690', desc:'陽台正對大教堂，白天也是調酒吧，10:00–18:00 有 7 折', hours:'10:00–24:00', sched:{all:[['10:00','24:00']]}, lat:21.0291574, lng:105.8494567, query:'Hanoi House 47A Ly Quoc Su Hanoi'},
+{id:'c10', cat:'cafe', name:'Blackbird Coffee', zh:'黑鳥咖啡', rating:4.7, count:'1,200', desc:'自家烘豆，推椰子咖啡 Coconut Chunky Bird', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, lat:21.0303182, lng:105.8485126, query:'Blackbird Coffee 5 Chan Cam Hanoi'},
+{id:'c11', cat:'cafe', name:'All Day Coffee', zh:'全日咖啡', rating:4.7, count:'3,600', desc:'空間大、安靜，可以掃碼點餐', hours:'07:00–23:00', sched:{all:[['07:00','23:00']]}, lat:21.0205794, lng:105.8483609, query:'All Day Coffee 37 Quang Trung Hanoi'},
+{id:'c12', cat:'cafe', name:'Reng Reng Café', zh:'叮鈴咖啡', rating:4.4, count:'900', desc:'精品咖啡，招牌 Bà Nà，約 4.5 萬越盾；店裡要保持安靜', hours:'週二～五 08:00–14:00、週末 08:00–17:00、週一公休', sched:{all:[['08:00','14:00']],6:[['08:00','17:00']],0:[['08:00','17:00']],1:[]}, warn:'週一（12/28）公休，平日下午 2 點就關', lat:21.0385455, lng:105.8450397, query:'Reng Reng Cafe 12B Ly Nam De Hanoi'},
 // 購物
-{id:'s1', cat:'shop', name:'Chợ Đồng Xuân', zh:'同春市場', desc:'河內最大的傳統批發市場，買伴手禮、乾貨', trip:'同春市場', lat:21.0381434, lng:105.8500387, query:'Dong Xuan Market Hanoi'},
-{id:'s2', cat:'shop', name:'Hanoi Weekend Night Market', zh:'古街週末夜市', rating:4.3, count:'250', desc:'週五到週日 18:00–23:00，從 Hàng Đào 街開始。先逛一圈比價再殺價', trip:'同春夜市', lat:21.03235, lng:105.8514391, query:'Hanoi Weekend Night Market 104 Hang Dao'},
-{id:'s3', cat:'shop', name:'Phố Hàng Gai', zh:'絲綢街', desc:'絲綢、服飾、紀念品', trip:'Hàng Gai 絲綢街', lat:21.0322043, lng:105.8504454, query:'Hang Gai Street Hanoi'},
-{id:'s4', cat:'shop', name:'Phố Hàng Bạc', zh:'銀街', desc:'銀飾店集中，也有換匯店', lat:21.0338283, lng:105.8527402, query:'Hang Bac Street Hanoi'},
-{id:'s5', cat:'shop', name:'Phố Hàng Mã', zh:'紙品街', desc:'節慶裝飾、燈籠，聖誕節很熱鬧', trip:'Hàng Mã 聖誕街', lat:21.0366791, lng:105.8478172, query:'Hang Ma Street Hanoi'},
-{id:'s6', cat:'shop', name:'Phố Hàng Trống', zh:'鼓街', desc:'藝術品、畫作和紀念品，在還劍湖西北側', warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Hang Trong Street Hanoi'},
-{id:'s7', cat:'shop', name:'Collective Memory', zh:'在地選物店', rating:4.7, count:'350', desc:'設計感紀念品、香氛、茶和醬料，在大教堂旁。10:00–18:30', lat:21.0283763, lng:105.8496505, query:'Collective Memory 12 Nha Chung Hanoi'},
-{id:'s8', cat:'shop', name:'Hanoia House', zh:'漆器精品店', rating:4.7, count:'130', desc:'越法設計師合作的漆器，品質好但偏貴。09:00–20:00', lat:21.0334694, lng:105.8508072, query:'Hanoia House 38 Hang Dao Hanoi'},
-{id:'s9', cat:'shop', name:'Làng gốm Bát Tràng', zh:'缽場陶瓷村', desc:'郊區陶瓷村，可以自己拉坯、畫陶，適合排半天', warn:'在嘉林區，可搭 47A 公車；位置未確認，請用 Google Map 搜尋', query:'Bat Trang Ceramic Village Gia Lam Hanoi'},
-{id:'s10', cat:'shop', name:'Làng lụa Vạn Phúc', zh:'萬福絲綢村', desc:'河東區的絲綢村，絲巾、布料選擇多', warn:'地圖上標的是村裡一間絲綢店', lat:20.9793823, lng:105.7734381, query:'Van Phuc Silk Village Ha Dong'},
+{id:'s1', cat:'shop', name:'Chợ Đồng Xuân', zh:'同春市場', desc:'河內最大的傳統批發市場，買伴手禮、乾貨', hours:null, trip:'同春市場', lat:21.0381434, lng:105.8500387, query:'Dong Xuan Market Hanoi'},
+{id:'s2', cat:'shop', name:'Hanoi Weekend Night Market', zh:'古街週末夜市', rating:4.3, count:'250', desc:'從 Hàng Đào 街開始，先逛一圈比價再殺價', hours:'週五～日 18:00–23:00', sched:{all:[],5:[['18:00','23:00']],6:[['18:00','23:00']],0:[['18:00','23:00']]}, trip:'同春夜市', lat:21.03235, lng:105.8514391, query:'Hanoi Weekend Night Market 104 Hang Dao'},
+{id:'s3', cat:'shop', name:'Phố Hàng Gai', zh:'絲綢街', desc:'絲綢、服飾、紀念品', hours:'街道，各店時間不同', trip:'Hàng Gai 絲綢街', lat:21.0322043, lng:105.8504454, query:'Hang Gai Street Hanoi'},
+{id:'s4', cat:'shop', name:'Phố Hàng Bạc', zh:'銀街', desc:'銀飾店集中，也有換匯店', hours:'街道，各店時間不同', lat:21.0338283, lng:105.8527402, query:'Hang Bac Street Hanoi'},
+{id:'s5', cat:'shop', name:'Phố Hàng Mã', zh:'紙品街', desc:'節慶裝飾、燈籠，聖誕節很熱鬧', hours:'街道，各店時間不同', trip:'Hàng Mã 聖誕街', lat:21.0366791, lng:105.8478172, query:'Hang Ma Street Hanoi'},
+{id:'s6', cat:'shop', name:'Phố Hàng Trống', zh:'鼓街', desc:'藝術品、畫作和紀念品，在還劍湖西北側', hours:'街道，各店時間不同', warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Hang Trong Street Hanoi'},
+{id:'s7', cat:'shop', name:'Collective Memory', zh:'在地選物店', rating:4.7, count:'350', desc:'設計感紀念品、香氛、茶和醬料，在大教堂旁', hours:'10:00–18:30', sched:{all:[['10:00','18:30']]}, lat:21.0283763, lng:105.8496505, query:'Collective Memory 12 Nha Chung Hanoi'},
+{id:'s8', cat:'shop', name:'Hanoia House', zh:'漆器精品店', rating:4.7, count:'130', desc:'越法設計師合作的漆器，品質好但偏貴', hours:'09:00–20:00', sched:{all:[['09:00','20:00']]}, lat:21.0334694, lng:105.8508072, query:'Hanoia House 38 Hang Dao Hanoi'},
+{id:'s9', cat:'shop', name:'Làng gốm Bát Tràng', zh:'缽場陶瓷村', desc:'郊區陶瓷村，可以自己拉坯、畫陶，適合排半天', hours:null, warn:'在嘉林區，可搭 47A 公車；位置未確認，請用 Google Map 搜尋', query:'Bat Trang Ceramic Village Gia Lam Hanoi'},
+{id:'s10', cat:'shop', name:'Làng lụa Vạn Phúc', zh:'萬福絲綢村', desc:'河東區的絲綢村，絲巾、布料選擇多', hours:'08:30–18:00（標示的絲綢店）', sched:{all:[['08:30','18:00']]}, warn:'地圖上標的是村裡一間絲綢店', lat:20.9793823, lng:105.7734381, query:'Van Phuc Silk Village Ha Dong'},
 ];
+
+/* open-now status in Hanoi time (UTC+7) */
+function hanoiNow(){ const d = new Date(Date.now() + 7*3600000); return {day:d.getUTCDay(), min:d.getUTCHours()*60+d.getUTCMinutes()}; }
+const toMin = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+function rangesFor(p, day){ if(!p.sched) return null; return (day in p.sched) ? p.sched[day] : p.sched.all; }
+function pocketStatus(p){
+if(!p.sched) return null;
+const {day, min} = hanoiNow();
+const today = rangesFor(p, day);
+const prev = rangesFor(p, (day+6)%7) || [];
+// late-night carry-over (e.g. till 24:00 handled as same day)
+if(prev.some(([a,b])=>toMin(b) > 1440 && min < toMin(b)-1440)) return {cls:'open', text:'營業中'};
+if(!today.length) return {cls:'closed', text:'今天公休'};
+for(const [a,b] of today){
+const s = toMin(a), e = toMin(b);
+if(min >= s && min < e){ return e - min <= 60 ? {cls:'soon', text:`營業中・${b} 打烊`} : {cls:'open', text:'營業中'}; }
+}
+const next = today.find(([a])=>toMin(a) > min);
+return next ? {cls:'closed', text:`尚未營業・${next[0]} 開門`} : {cls:'closed', text:'今天已打烊'};
+}
+function hoursLine(p){
+if(p.hours===null) return `<div class="pocket-hours">🕒 <span class="muted">營業時間未確認</span></div>`;
+const st = pocketStatus(p);
+return `<div class="pocket-hours">🕒 ${p.hours}${st?` <span class="pocket-status ${st.cls}">${st.text}</span>`:''}</div>`;
+}
 
 const pocketContainer = document.getElementById('pocketContainer');
 let pocketState = store.get('hanoi-trip-pocket');
@@ -1694,6 +1725,7 @@ row.innerHTML = `<input type="checkbox" data-id="${p.id}" ${checked?'checked':''
 <div class="pocket-main">
 <div class="pocket-name">${p.name}<span class="pocket-zh">${p.zh}</span></div>
 ${p.rating?`<div class="pocket-rating">⭐ ${p.rating} <span class="cnt">（${p.count}）</span></div>`:''}
+${hoursLine(p)}
 <div class="pocket-desc">${p.desc}</div>
 ${p.warn?`<div class="pocket-warn">⚠️ ${p.warn}</div>`:''}
 ${p.trip?`<span class="pocket-trip">已排進行程</span>`:''}
@@ -1737,6 +1769,7 @@ document.getElementById('panel-map').scrollIntoView({behavior:'smooth', block:'s
 });
 document.getElementById('resetPocket').addEventListener('click', ()=>{ pocketState = {}; store.set('hanoi-trip-pocket', pocketState); renderPocket(); });
 renderPocket();
+setInterval(()=>{ if(document.getElementById('panel-pocket').classList.contains('active')) renderPocket(); }, 60000);
 
 /* ---------------- SEARCH ---------------- */
 const searchInput = document.getElementById('globalSearch');
