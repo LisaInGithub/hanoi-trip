@@ -273,6 +273,12 @@ color:var(--ink-soft);
 content:"";flex:1;height:1px;background:var(--line);
 }
 
+.grab-btn{font-family:inherit;font-size:11.5px;font-weight:700;color:#fff;background:#00B14F;border:0;border-radius:12px;padding:2px 9px;margin-left:8px;cursor:pointer;vertical-align:middle;line-height:1.6;white-space:nowrap;}
+.grab-btn.copied{background:var(--ink-soft);}
+.grab-btn.copied::after{content:' ✓';}
+.pocket-links .grab-btn{margin-left:0;}
+.popup-grab{font-size:11.5px;color:var(--ink-soft);margin-top:4px;user-select:all;-webkit-user-select:all;}
+#toast{white-space:pre-line;}
 /* ---------- todo tab ---------- */
 .todo-group{margin-bottom:22px;}
 .todo-group h3{
@@ -995,7 +1001,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </main>
 
 <footer style="text-align:center;font-size:11px;color:var(--ink-soft);padding:8px 0 12px;">
-行程手冊 v1.10 ・ 更新於 2026-12-09 23:10（台北時間）
+行程手冊 v1.11 ・ 更新於 2026-12-09 23:20（台北時間）
 </footer>
 
 <script>
@@ -1172,6 +1178,105 @@ const pad2 = n => n<10 ? '0'+n : ''+n;
 const _n = new Date();
 const todayISO = _n.getFullYear()+'-'+pad2(_n.getMonth()+1)+'-'+pad2(_n.getDate());
 
+/* ---------------- GRAB：給司機的越南文地名＋地址 ---------------- */
+const GRAB = {
+"17 Ngoc Ha Ba Dinh Hanoi": "Lăng Chủ tịch Hồ Chí Minh (cổng 17 Ngọc Hà), 17 Ngọc Hà, Ba Đình, Hà Nội",
+"23 Hang Thiec Hanoi": "Hanoi Le Chateau Hotel, 23 Hàng Thiếc, Hoàn Kiếm, Hà Nội",
+"Hanoi Le Chateau Hotel 23 Hang Thiec": "Hanoi Le Chateau Hotel, 23 Hàng Thiếc, Hoàn Kiếm, Hà Nội",
+"Eliana Robusta Hotel 40 Nguyen Huu Huan Hanoi": "Eliana Robusta Hotel, 40 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Noi Bai International Airport Terminal 2": "Nhà ga T2 - Sân bay Quốc tế Nội Bài",
+"Hoan Kiem Lake Hanoi": "Hồ Hoàn Kiếm, Hà Nội",
+"Ngoc Son Temple Hanoi": "Đền Ngọc Sơn, Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
+"One Pillar Pagoda Hanoi": "Chùa Một Cột, Ông Ích Khiêm, Ba Đình, Hà Nội",
+"St. Joseph's Cathedral Hanoi": "Nhà thờ Lớn Hà Nội, 40 Nhà Chung, Hoàn Kiếm, Hà Nội",
+"Thang Long Water Puppet Theatre": "Nhà hát Múa rối Thăng Long, 57B Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
+"Dong Xuan Night Market Hanoi": "Chợ đêm phố cổ, Hàng Đào, Hoàn Kiếm, Hà Nội",
+"Hanoi Weekend Night Market 104 Hang Dao": "Chợ đêm phố cổ, 104 Hàng Đào, Hoàn Kiếm, Hà Nội",
+"Hoa Lo Prison Relic": "Di tích Nhà tù Hỏa Lò, 1 Hỏa Lò, Hoàn Kiếm, Hà Nội",
+"Hanoi Opera House": "Nhà hát Lớn Hà Nội, 1 Tràng Tiền, Hoàn Kiếm, Hà Nội",
+"Dong Xuan Market Hanoi": "Chợ Đồng Xuân, Hoàn Kiếm, Hà Nội",
+"Star Kitchen Souvenir Gift Shop 15B Duong Thanh Hanoi": "Star Kitchen, 15B Đường Thành, Hoàn Kiếm, Hà Nội",
+"Train Street Hanoi coffee 2 Tran Phu": "Phố Đường Tàu, Trần Phú, Hoàn Kiếm, Hà Nội",
+"Cho Hang Da Hanoi": "Chợ Hàng Da, Hoàn Kiếm, Hà Nội",
+"Cho Hang Ma 12 Hang Ma Hanoi": "Phố Hàng Mã, Hoàn Kiếm, Hà Nội",
+"Hang Ma Street Hanoi": "Phố Hàng Mã, Hoàn Kiếm, Hà Nội",
+"Hadong Silk 102 Hang Gai Hanoi": "Hadong Silk, 102 Hàng Gai, Hoàn Kiếm, Hà Nội",
+"Hang Gai Street Hanoi": "Phố Hàng Gai, Hoàn Kiếm, Hà Nội",
+"Hang Bac Street Hanoi": "Phố Hàng Bạc, Hoàn Kiếm, Hà Nội",
+"Hang Trong Street Hanoi": "Phố Hàng Trống, Hoàn Kiếm, Hà Nội",
+"LaboOn 30 Au Trieu Hanoi": "LaboOn, 30 Ấu Triệu, Hoàn Kiếm, Hà Nội",
+"Cerender Ceramics 11a Trang Thi Hanoi": "Cerender Ceramics, 11A Tràng Thi, Hoàn Kiếm, Hà Nội",
+"Lotte Mall West Lake Hanoi": "Lotte Mall West Lake Hanoi, 683 Lạc Long Quân, Tây Hồ, Hà Nội",
+"Pho Gia Truyen 49 Bat Dan Hanoi": "Phở Gia Truyền Bát Đàn, 49 Bát Đàn, Hoàn Kiếm, Hà Nội",
+"Huyen Huong Chicken Pho 20 Bao Khanh Hanoi": "Phở gà Huyền Hương, 20 Bảo Khánh, Hoàn Kiếm, Hà Nội",
+"Banh Mi 25 Hang Ca Hanoi": "Bánh Mì 25, 25 Hàng Cá, Hoàn Kiếm, Hà Nội",
+"Bun Cha Dac Kim 1 Hang Manh Hanoi": "Bún Chả Đắc Kim, 1 Hàng Mành, Hoàn Kiếm, Hà Nội",
+"Bun cha Coi 57 Nguyen Huu Huan Hanoi": "Bún chả Cội, 57 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Sen Trang An 47B Hang Be Hanoi": "Sen Tràng An, 47B Hàng Bè, Hoàn Kiếm, Hà Nội",
+"Cafe Giang 39 Nguyen Huu Huan Hanoi": "Cafe Giảng, 39 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Cong Cafe Nha Tho 27 Nha Tho Hanoi": "Cộng Cà Phê, 27 Nhà Thờ, Hoàn Kiếm, Hà Nội",
+"Pho 10 Ly Quoc Su Hanoi": "Phở 10 Lý Quốc Sư, 10 Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
+"Pho Thin 13 Lo Duc Hanoi": "Phở Thìn, 13 Lò Đúc, Hai Bà Trưng, Hà Nội",
+"Bun Cha Huong Lien 24 Le Van Huu Hanoi": "Bún chả Hương Liên, 24 Lê Văn Hưu, Hai Bà Trưng, Hà Nội",
+"Cha Ca Thang Long 21 Duong Thanh Hanoi": "Chả Cá Thăng Long, 21 Đường Thành, Hoàn Kiếm, Hà Nội",
+"Cha Ca La Vong 14 Cha Ca Hanoi": "Chả Cá Lã Vọng, 14 Chả Cá, Hoàn Kiếm, Hà Nội",
+"Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi": "Bánh Cuốn Bà Hoành, 66 Tô Hiến Thành, Hai Bà Trưng, Hà Nội",
+"Bun Dau Hang Khay 27B Hang Khay Hanoi": "Bún Đậu Mắm Tôm Hàng Khay, 27B Hàng Khay, Hoàn Kiếm, Hà Nội",
+"Xoi Yen 35B Nguyen Huu Huan Hanoi": "Xôi Yến, 35B Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Kem Trang Tien 44 Trang Tien Hanoi": "Kem Tràng Tiền, Tràng Tiền, Hoàn Kiếm, Hà Nội",
+"Ngon Sai Gon 8 Da Tuong Hanoi": "Ngon Sài Gòn, 8 Đà Tượng, Hoàn Kiếm, Hà Nội",
+"Nha hang Phuong Nam Ha Noi": "Nhà hàng Phương Nam, 163 Mai Hắc Đế, Hai Bà Trưng, Hà Nội",
+"Hoi Modern Vegetarian Dining 81 Quan Thanh Hanoi": "Hồi Modern Vegetarian, 81 Quán Thánh, Ba Đình, Hà Nội",
+"MET Vietnamese Restaurant Vegetarian Met 2 42 Luong Van Can Hanoi": "Mẹt Vietnamese Restaurant & Vegetarian 2, 42 Lương Văn Can, Hoàn Kiếm, Hà Nội",
+"Tam Vi 4b Yen The Hanoi": "Tầm Vị, 4B Yên Thế, Ba Đình, Hà Nội",
+"Gia Restaurant 61 Van Mieu Hanoi": "Gia Restaurant, 61 Văn Miếu, Đống Đa, Hà Nội",
+"Pho Ga Nguyet 5b Phu Doan Hanoi": "Phở Gà Nguyệt, 5B Phủ Doãn, Hoàn Kiếm, Hà Nội",
+"Banh Cuon Gia Truyen Thanh Van 14 Hang Ga Hanoi": "Bánh Cuốn Gia Truyền Thanh Vân, 14 Hàng Gà, Hoàn Kiếm, Hà Nội",
+"Cha Ca Anh Vu 120K1 Giang Vo Hanoi": "Chả Cá Anh Vũ, 120 K1 Giảng Võ, Ba Đình, Hà Nội",
+"Tuyet Bun Cha 34 Nguyen Trung Truc Hanoi": "Tuyết Bún Chả 34, 34 Nguyễn Trung Trực, Ba Đình, Hà Nội",
+"Quan An Ngon 18 Phan Boi Chau Hanoi": "Quán Ăn Ngon, 18 Phan Bội Châu, Hoàn Kiếm, Hà Nội",
+"Uu Dam Chay 55 Nguyen Du Hanoi": "Ưu Đàm Chay, 55 Nguyễn Du, Hai Bà Trưng, Hà Nội",
+"Bun Bo Nam Bo 73 Hang Dieu Hanoi": "Bún Bò Nam Bộ Bách Phương, 73 Hàng Điếu, Hoàn Kiếm, Hà Nội",
+"Madame Hien 48 Hang Be Hanoi": "Madame Hiền, 48 Hàng Bè, Hoàn Kiếm, Hà Nội",
+"Pho Cuon Hung Ben 118 Tran Vu Hanoi": "Phở Cuốn Hưng Bền, 118 Trấn Vũ, Ba Đình, Hà Nội",
+"Lamai Garden 36B De Quai Hanoi": "Lamai Garden, Hà Nội",
+"MAU 5 Van Mieu Hanoi": "MÀU Restaurant, 5 Văn Miếu, Đống Đa, Hà Nội",
+"Chim Sao 65 Ngo Hue Hanoi": "Chim Sáo, 65 Ngô Huế, Hai Bà Trưng, Hà Nội",
+"Cafe Dinh 13 Dinh Tien Hoang Hanoi": "Cafe Đinh, 13 Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội",
+"Cafe Pho Co 11 Hang Gai Hanoi": "Cafe Phố Cổ, 11 Hàng Gai, Hoàn Kiếm, Hà Nội",
+"Loading T Cafe 8 Chan Cam Hanoi": "Loading T Cafe, 8 Chân Cầm, Hoàn Kiếm, Hà Nội",
+"The Note Coffee 64 Luong Van Can Hanoi": "The Note Coffee, 64 Lương Văn Can, Hoàn Kiếm, Hà Nội",
+"Tranquil Books Coffee 5 Nguyen Quang Bich Hanoi": "Tranquil Books & Coffee, 5 Nguyễn Quang Bích, Hoàn Kiếm, Hà Nội",
+"Hidden Gem Cafe 1 Hang Mam Hanoi": "Hidden Gem Coffee, 1 Hàng Mắm, Hoàn Kiếm, Hà Nội",
+"Hanoi House 47A Ly Quoc Su Hanoi": "Hanoi House, 47A Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
+"Blackbird Coffee 5 Chan Cam Hanoi": "Blackbird Coffee, 5 Chân Cầm, Hoàn Kiếm, Hà Nội",
+"All Day Coffee 37 Quang Trung Hanoi": "All Day Coffee, 37 Quang Trung, Hoàn Kiếm, Hà Nội",
+"Reng Reng Cafe 12B Ly Nam De Hanoi": "Reng Reng Café, 12B Lý Nam Đế, Hoàn Kiếm, Hà Nội",
+"Collective Memory 12 Nha Chung Hanoi": "Collective Memory, 12 Nhà Chung, Hoàn Kiếm, Hà Nội",
+"Hanoia House 38 Hang Dao Hanoi": "Hanoia House, 38 Hàng Đào, Hoàn Kiếm, Hà Nội",
+"Bat Trang Ceramic Village Gia Lam Hanoi": "Làng gốm Bát Tràng, Gia Lâm, Hà Nội",
+"Van Phuc Silk Village Ha Dong": "Làng lụa Vạn Phúc, Hà Đông, Hà Nội"
+};
+function grabText(q){ return q ? (GRAB[q] || '') : ''; }
+function escAttr(t){ return t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+function grabBtn(q, cls){ const t = grabText(q); return t ? `<button type="button" class="grab-btn${cls?' '+cls:''}" data-grab="${escAttr(t)}" title="複製越南文地址，貼到 Grab">🚕 Grab</button>` : ''; }
+function copyText(t){
+if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t)); }
+fallbackCopy(t); return Promise.resolve();
+}
+function fallbackCopy(t){
+const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+}
+document.addEventListener('click', e=>{
+const b = e.target.closest && e.target.closest('[data-grab]');
+if(!b) return;
+e.preventDefault(); e.stopPropagation();
+const t = b.dataset.grab;
+copyText(t).then(()=>{ toast('已複製，到 Grab 目的地貼上：\n' + t); b.classList.add('copied'); setTimeout(()=>b.classList.remove('copied'), 1500); });
+}, true);
+
 function mapUrl(query){
 return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
 }
@@ -1205,7 +1310,7 @@ card.innerHTML = `
 </div>
 <div class="day-body">
 ${d.body.map(b=>`<h4>${b.h}</h4><ul>${b.items.map(it=>`<li>${it}</li>`).join('')}</ul>`).join('')}
-${d.maps && d.maps.length ? `<h4>📍 地圖</h4><ul class="map-links">${d.maps.map(m=>`<li><a href="${mapUrl(m.query)}" target="_blank" rel="noopener">📍 ${m.label}</a></li>`).join('')}</ul>` : ''}
+${d.maps && d.maps.length ? `<h4>📍 地圖</h4><ul class="map-links">${d.maps.map(m=>`<li><a href="${mapUrl(m.query)}" target="_blank" rel="noopener">📍 ${m.label}</a>${grabBtn(m.query)}</li>`).join('')}</ul>` : ''}
 <div class="hotel-line">🏨 ${d.hotel}</div>
 ${d.cost?`<div class="hotel-line">💰 ${d.cost}</div>`:''}
 ${d.note?`<div class="note">⚠️ ${d.note}</div>`:''}
@@ -1355,7 +1460,7 @@ el.innerHTML = `
 <ul class="day-list-points">${g.points.map(name=>{
 const pt = findPoint(name);
 const link = pt ? `<a href="${gmapUrl(pt)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 ${name}</a>` : name;
-return `<li>${link}</li>`;
+return `<li>${link}${pt?grabBtn(pt.query):''}</li>`;
 }).join('')}</ul>
 `;
 el.addEventListener('click', ()=>{
@@ -1393,7 +1498,7 @@ const marker = p.kind==='stay'
 ? L.marker([p.lat, p.lng], {icon:L.divIcon({className:'stay-pin', html:'🏨', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]}), zIndexOffset:1000}).addTo(tripMap)
 : L.circleMarker([p.lat, p.lng], {radius:8, color:'#FBF7EE', weight:2, fillColor:p.color, fillOpacity:1}).addTo(tripMap);
 marker.bindPopup(
-`<div class="popup-day">${p.day}</div><div class="popup-title">${p.name}</div>${p.note?`<div class="popup-note">${p.note}</div>`:''}<div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a></div>`
+`<div class="popup-day">${p.day}</div><div class="popup-title">${p.name}</div>${p.note?`<div class="popup-note">${p.note}</div>`:''}<div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a>${grabBtn(p.query)}</div>${grabText(p.query)?`<div class="popup-grab">${grabText(p.query)}</div>`:''}`
 );
 marker.regionTag = p.region;
 marker.kindTag = p.kind || '';
@@ -1404,7 +1509,7 @@ pocketItems.forEach(p=>{
 if(p.trip || p.lat==null) return;
 const marker = L.circleMarker([p.lat, p.lng], {radius:7, color:'#C2477A', weight:3, fillColor:'#FBF7EE', fillOpacity:1}).addTo(tripMap);
 marker.bindPopup(
-`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}${p.hours?`<div class="popup-note">🕒 ${p.hours}</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a></div>`
+`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}${p.hours?`<div class="popup-note">🕒 ${p.hours}</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a>${grabBtn(p.query)}</div>${grabText(p.query)?`<div class="popup-grab">${grabText(p.query)}</div>`:''}`
 );
 marker.regionTag = 'hanoi';
 marker.kindTag = 'pocket';
@@ -1753,7 +1858,7 @@ ${hoursLine(p)}
 <div class="pocket-desc">${p.desc}</div>
 ${p.warn?`<div class="pocket-warn">⚠️ ${p.warn}</div>`:''}
 ${p.trip?`<span class="pocket-trip">已排進行程</span>`:''}
-<div class="pocket-links"><a href="${gmapUrl(p)}" target="_blank" rel="noopener">📍 Google Map</a>${showMap?`<a href="#" data-show="${p.id}">🗺 在地圖上看</a>`:''}</div>
+<div class="pocket-links"><a href="${gmapUrl(p)}" target="_blank" rel="noopener">📍 Google Map</a>${showMap?`<a href="#" data-show="${p.id}">🗺 在地圖上看</a>`:''}${grabBtn(p.query)}</div>
 </div>`;
 group.appendChild(row);
 });
