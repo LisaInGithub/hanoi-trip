@@ -361,6 +361,7 @@ display:flex; flex-wrap:wrap; gap:10px 14px;
 margin-top:10px;
 font-size:12px; color:var(--ink-soft);
 }
+.stay-pin{display:flex;align-items:center;justify-content:center;font-size:17px;background:#FBF7EE;border:2px solid #B3262E;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35);}
 .map-legend span{display:inline-flex; align-items:center; gap:5px;}
 .map-legend i{
 width:10px;height:10px;border-radius:50%;display:inline-block;
@@ -792,6 +793,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 <section class="panel" id="panel-map">
 <div class="map-toolbar">
 <button data-view="all" class="active">全部</button>
+<button data-view="stay">🏨 住宿</button>
 <button data-view="hanoi">河內市區</button>
 <button data-view="eat">好買＋美食</button>
 <button data-view="halong">下龍灣</button>
@@ -799,6 +801,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </div>
 <div id="tripMap"></div>
 <div class="map-legend">
+<span>🏨 住宿</span>
 <span><i style="background:#B3262E"></i>還劍湖／老城</span>
 <span><i style="background:#1E5A44"></i>巴亭區／西湖</span>
 <span><i style="background:#2A7486"></i>下龍灣</span>
@@ -1286,8 +1289,8 @@ if(tripMap) tripMap.invalidateSize();
 const C = {old:"#B3262E", badinh:"#1E5A44", bay:"#2A7486", museum:"#B8902F", shop:"#7A4FA0", food:"#D9772B"};
 const mapPoints = [
 {name:"內排國際機場 T2", day:"12/23 · 12/29", color:C.old, lat:21.2187, lng:105.8042, note:"去回程都在第 2 航廈", region:"hanoi", query:"Noi Bai International Airport Terminal 2"},
-{name:"🏨 樂沙托飯店", day:"12/23–12/25", color:C.old, lat:21.0334227, lng:105.8479309, note:"第一段住宿・遊輪集合點", region:"hanoi", query:"Hanoi Le Chateau Hotel 23 Hang Thiec"},
-{name:"🏨 Eliana Robusta", day:"12/26–12/29", color:C.old, lat:21.0341466, lng:105.8542698, note:"第二段住宿", region:"hanoi", query:"Eliana Robusta Hotel 40 Nguyen Huu Huan Hanoi"},
+{name:"🏨 樂沙托飯店", day:"12/23–12/25", color:C.old, kind:"stay", lat:21.0334227, lng:105.8479309, note:"第一段住宿（2晚）・23-25 Hàng Thiếc・Agoda 1801965745<br>下龍灣遊輪集合點，遊輪那晚大行李寄放這裡", region:"hanoi", query:"Hanoi Le Chateau Hotel 23 Hang Thiec"},
+{name:"🏨 Eliana Robusta", day:"12/26–12/29", color:C.old, kind:"stay", lat:21.0341466, lng:105.8542698, note:"第二段住宿（3晚）・40 Nguyễn Hữu Huân・Agoda 1802041326<br>14:00 後入住，12/29 中午前退房", region:"hanoi", query:"Eliana Robusta Hotel 40 Nguyen Huu Huan Hanoi"},
 {name:"還劍湖", day:"12/23", color:C.old, lat:21.0288, lng:105.8525, note:"河內市中心，週末是行人徒步區", region:"hanoi", query:"Hoan Kiem Lake Hanoi"},
 {name:"玉山祠", day:"12/23（選配）", color:C.old, lat:21.0307178, lng:105.8523766, note:"平日開到 19:00", region:"hanoi", query:"Ngoc Son Temple Hanoi"},
 {name:"老城區 36 古街", day:"12/23", color:C.old, lat:21.034059, lng:105.8506368, note:"建議住這一區", region:"hanoi", query:"Hanoi Old Quarter"},
@@ -1319,13 +1322,13 @@ const mapPoints = [
 ];
 
 const dayGroups = [
-{date:"12/23", title:"抵達河內", color:C.old, points:["內排國際機場 T2","還劍湖","玉山祠","Bún chả Cội","Café Giảng"]},
-{date:"12/24", title:"胡志明陵寢＋平安夜", color:C.badinh, points:["Huyền Hương 雞肉河粉","胡志明陵寢","一柱廟","河內大教堂","LaboOn","Cộng Cà Phê 大教堂"]},
-{date:"12/25", title:"下龍灣 Day 1", color:C.bay, points:["下龍灣"]},
-{date:"12/26", title:"下龍灣 → 木偶戲", color:C.bay, points:["下龍灣","昇龍水上木偶劇院","同春夜市","Hàng Mã 聖誕街","Bánh Mì 25"]},
-{date:"12/27", title:"逛街購物日＋火車街", color:C.shop, points:["Lotte Mall West Lake","Star Kitchen 星廚","火車街","Hàng Da 市場","同春夜市"]},
-{date:"12/28", title:"火爐監獄＋同春市場", color:C.old, points:["火爐監獄","Cerender Ceramics","河內歌劇院","同春市場","Hàng Gai 絲綢街"]},
-{date:"12/29", title:"河內 → 回台", color:C.old, points:["內排國際機場 T2"]},
+{date:"12/23", title:"抵達河內", color:C.old, points:["內排國際機場 T2","🏨 樂沙托飯店","還劍湖","玉山祠","Bún chả Cội","Café Giảng"]},
+{date:"12/24", title:"胡志明陵寢＋平安夜", color:C.badinh, points:["🏨 樂沙托飯店","Huyền Hương 雞肉河粉","胡志明陵寢","一柱廟","河內大教堂","LaboOn","Cộng Cà Phê 大教堂"]},
+{date:"12/25", title:"下龍灣 Day 1", color:C.bay, points:["🏨 樂沙托飯店","下龍灣"]},
+{date:"12/26", title:"下龍灣 → 木偶戲", color:C.bay, points:["下龍灣","🏨 樂沙托飯店","🏨 Eliana Robusta","昇龍水上木偶劇院","同春夜市","Hàng Mã 聖誕街","Bánh Mì 25"]},
+{date:"12/27", title:"逛街購物日＋火車街", color:C.shop, points:["🏨 Eliana Robusta","Lotte Mall West Lake","Star Kitchen 星廚","火車街","Hàng Da 市場","同春夜市"]},
+{date:"12/28", title:"火爐監獄＋同春市場", color:C.old, points:["🏨 Eliana Robusta","火爐監獄","Cerender Ceramics","河內歌劇院","同春市場","Hàng Gai 絲綢街"]},
+{date:"12/29", title:"河內 → 回台", color:C.old, points:["🏨 Eliana Robusta","內排國際機場 T2"]},
 ];
 
 let tripMap = null;
@@ -1386,7 +1389,9 @@ maxZoom:18,
 attribution:'&copy; OpenStreetMap contributors'
 }).addTo(tripMap);
 mapPoints.forEach(p=>{
-const marker = L.circleMarker([p.lat, p.lng], {radius:8, color:'#FBF7EE', weight:2, fillColor:p.color, fillOpacity:1}).addTo(tripMap);
+const marker = p.kind==='stay'
+? L.marker([p.lat, p.lng], {icon:L.divIcon({className:'stay-pin', html:'🏨', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]}), zIndexOffset:1000}).addTo(tripMap)
+: L.circleMarker([p.lat, p.lng], {radius:8, color:'#FBF7EE', weight:2, fillColor:p.color, fillOpacity:1}).addTo(tripMap);
 marker.bindPopup(
 `<div class="popup-day">${p.day}</div><div class="popup-title">${p.name}</div>${p.note?`<div class="popup-note">${p.note}</div>`:''}<div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a></div>`
 );
@@ -1419,10 +1424,11 @@ fitToRegion(btn.dataset.view);
 
 function fitToRegion(view){
 if(!tripMap) return;
-let pts = view==='all' ? mapMarkers : view==='eat' ? mapMarkers.filter(m=>m.kindTag==='eat') : view==='pocket' ? mapMarkers.filter(m=>m.kindTag==='pocket' || pocketItems.some(p=>p.trip===m.pointName)) : mapMarkers.filter(m=>m.regionTag===view);
+let pts = view==='all' ? mapMarkers : view==='stay' ? mapMarkers.filter(m=>m.kindTag==='stay') : view==='eat' ? mapMarkers.filter(m=>m.kindTag==='eat') : view==='pocket' ? mapMarkers.filter(m=>m.kindTag==='pocket' || pocketItems.some(p=>p.trip===m.pointName)) : mapMarkers.filter(m=>m.regionTag===view);
 if(view==='hanoi') pts = pts.filter(m=>m.pointName!=='內排國際機場 T2');
 if(!pts.length) return;
 if(pts.length===1){ tripMap.setView(pts[0].getLatLng(), 10); return; }
+if(view==='stay'){ tripMap.fitBounds(L.latLngBounds(pts.map(m=>m.getLatLng())), {padding:[60,60], maxZoom:16}); pts.forEach(m=>m.openPopup()); return; }
 tripMap.fitBounds(L.latLngBounds(pts.map(m=>m.getLatLng())), {padding:[30,30]});
 }
 
