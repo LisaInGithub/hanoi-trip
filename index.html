@@ -1255,7 +1255,8 @@ const GRAB = {
 "Collective Memory 12 Nha Chung Hanoi": "Collective Memory, 12 Nhà Chung, Hoàn Kiếm, Hà Nội",
 "Hanoia House 38 Hang Dao Hanoi": "Hanoia House, 38 Hàng Đào, Hoàn Kiếm, Hà Nội",
 "Bat Trang Ceramic Village Gia Lam Hanoi": "Làng gốm Bát Tràng, Gia Lâm, Hà Nội",
-"Van Phuc Silk Village Ha Dong": "Làng lụa Vạn Phúc, Hà Đông, Hà Nội"
+"Van Phuc Silk Village Ha Dong": "Làng lụa Vạn Phúc, Hà Đông, Hà Nội",
+"Sen Tay Ho Buffet 614 Lac Long Quan Hanoi": "Nhà hàng Sen Tây Hồ, 614 Lạc Long Quân, Nhật Tân, Tây Hồ, Hà Nội"
 };
 function grabText(q){ return q ? (GRAB[q] || '') : ''; }
 function escAttr(t){ return t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
@@ -1781,6 +1782,7 @@ const pocketItems = [
 {id:'f28', cat:'food', name:'Lamai Garden', zh:'米其林綠星', rating:4.6, count:'160', desc:'米其林綠星，自家菜園的季節食材做成套餐，只有約 14 個座位，小花園很浪漫', hours:'週一～四 18:00–23:30、週五 11:00–15:00＋18:00–23:30', sched:{all:[['18:00','23:30']],5:[['11:00','15:00'],['18:00','23:30']],6:[],0:[]}, warn:'週六、週日公休（12/26、12/27）；價位高，要先訂位；在西湖區，需叫 Grab', lat:21.0662366, lng:105.8356777, query:'Lamai Garden 36B De Quai Hanoi'},
 {id:'f29', cat:'food', name:'MÀU', zh:'越式創意小酒館', rating:4.7, count:'340', desc:'2026 年新進米其林推薦，越南食材做成的創意料理，適合約會晚餐', hours:'11:00–14:00、18:00–24:00', sched:{all:[['11:00','14:00'],['18:00','24:00']]}, warn:'價位偏高、份量偏小', lat:21.0297086, lng:105.8370224, query:'MAU 5 Van Mieu Hanoi'},
 {id:'f30', cat:'food', name:'Chim Sáo', zh:'八哥鳥北越菜', rating:4.3, count:'340', desc:'老房子裡的北越家常菜，菜單很長，有很多一般觀光餐廳吃不到的菜；份量大，兩人點 3–4 道就夠', hours:null, warn:'營業時間未確認，建議先訂位；白飯會最後才上，要先點', lat:21.0147937, lng:105.8520027, query:'Chim Sao 65 Ngo Hue Hanoi'},
+{id:'f31', cat:'food', name:'Sen Tây Hồ', zh:'西湖蓮花庭園自助餐', desc:'河內最大的吃到飽，超過 200 道菜：螃蟹、生蠔、生魚片、炭烤、甜點，園區有蓮花池。成人午餐平日 42 萬／週末 49 萬越盾，晚餐平日 49 萬／週末 51 萬（未含 10% VAT 和飲料）。週末建議前 1–2 天打 1900 6607 訂位；離 Lotte Mall West Lake 很近，12/27 可順路吃午餐', hours:'午餐 11:00–14:00、晚餐 18:00–21:00', sched:{all:[['11:00','14:00'],['18:00','21:00']]}, warn:'週末晚上很吵很擠；河內有好幾家叫 Sen 的店（例如 Maison Sen），叫車要說 614 Lạc Long Quân', query:'Sen Tay Ho Buffet 614 Lac Long Quan Hanoi'},
 // 咖啡
 {id:'c1', cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
 {id:'c2', cat:'cafe', name:'Cafe Đinh', zh:'丁咖啡', rating:4.6, count:'5,000', desc:'江咖啡家族開的，蛋咖啡約 3 萬越盾，要爬窄樓梯', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, lat:21.0320036, lng:105.8521694, query:'Cafe Dinh 13 Dinh Tien Hoang Hanoi'},
