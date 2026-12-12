@@ -825,12 +825,13 @@ transition:opacity .2s, transform .2s;z-index:50;}
 
 <!-- ================= POCKET LIST ================= -->
 <section class="panel" id="panel-pocket">
-<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點。⭐ 是 Google 評分（2026/12/6、12/12 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
+<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點，以及住宿附近高評分的越式洗頭（gội đầu dưỡng sinh）店。⭐ 是 Google 評分（2026/12/6、12/12 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
 <div class="pocket-filter">
 <button data-cat="all" class="active">全部</button>
 <button data-cat="food">🍜 美食</button>
 <button data-cat="cafe">☕ 咖啡</button>
 <button data-cat="shop">🛍 購物</button>
+<button data-cat="spa">💆 洗頭按摩</button>
 </div>
 <div class="pocket-filter food-type-filter" id="foodTypeFilter"></div>
 <div id="pocketContainer"></div>
@@ -1012,7 +1013,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </main>
 
 <footer style="text-align:center;font-size:11px;color:var(--ink-soft);padding:8px 0 12px;">
-行程手冊 v1.11 ・ 更新於 2026-12-09 23:20（台北時間）
+行程手冊 v1.12 ・ 更新於 2026-12-12 11:45（台北時間）
 </footer>
 
 <script>
@@ -1191,6 +1192,12 @@ const todayISO = _n.getFullYear()+'-'+pad2(_n.getMonth()+1)+'-'+pad2(_n.getDate(
 
 /* ---------------- GRAB：給司機的越南文地名＋地址 ---------------- */
 const GRAB = {
+"Non La Healing Spa 21 Thuoc Bac Hanoi": "Nón Lá Healing Spa, 21 Thuốc Bắc, Hoàn Kiếm, Hà Nội",
+"Nap Spa 2 To Tich Hanoi": "Nap Spa, 2 Tô Tịch, Hoàn Kiếm, Hà Nội",
+"Thuan Nhien Wellness Headspa 67B Hang Cot Hanoi": "Thuận Nhiên Wellness, 67B Hàng Cót, Hoàn Kiếm, Hà Nội",
+"ILY Beauty Spa 35A Nguyen Huu Huan Hanoi": "ILY Beauty Spa, 35A Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"HIEN Vietnamese Wellness Spa 86 Nguyen Huu Huan Hanoi": "HIÊN Vietnamese Wellness Spa, 86 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Monie Spa 36 Gia Ngu Hanoi": "Monie Spa, 36 Gia Ngư, Hoàn Kiếm, Hà Nội",
 "17 Ngoc Ha Ba Dinh Hanoi": "Lăng Chủ tịch Hồ Chí Minh (cổng 17 Ngọc Hà), 17 Ngọc Hà, Ba Đình, Hà Nội",
 "23 Hang Thiec Hanoi": "Hanoi Le Chateau Hotel, 23 Hàng Thiếc, Hoàn Kiếm, Hà Nội",
 "Hanoi Le Chateau Hotel 23 Hang Thiec": "Hanoi Le Chateau Hotel, 23 Hàng Thiếc, Hoàn Kiếm, Hà Nội",
@@ -1782,13 +1789,20 @@ const todoList = makeChecklist(todoGroups, 'todoContainer', 'todoBadge', 'hanoi-
 const packingList = makeChecklist(packingGroups, 'packingContainer', 'packingBadge', 'hanoi-trip-packing', 'resetPacking');
 
 /* ---------------- POCKET LIST (Lily's Travel) ---------------- */
-const pocketCatLabel = {food:'美食', cafe:'咖啡', shop:'購物'};
+const pocketCatLabel = {food:'美食', cafe:'咖啡', shop:'購物', spa:'洗頭按摩'};
 const foodTypes = [
 ['pho','🍜 河粉'],['bun','🥢 米線'],['chaca','🐟 烤魚'],['snack','🥖 小吃早餐'],
 ['viet','🍲 越南菜餐廳'],['seafood','🦀 海鮮・吃到飽'],['veg','🥬 蔬食'],['fine','🌟 米其林套餐'],['dessert','🍦 甜點'],['street','🍻 美食街']
 ];
 const foodTypeLabel = Object.fromEntries(foodTypes);
 const pocketItems = [
+// 洗頭按摩（越式洗頭 gội đầu dưỡng sinh，2026/12/12 查詢）
+{id:'s1', cat:'spa', name:'Nón Lá Healing Spa', zh:'斗笠療癒 Spa', rating:4.9, count:'3,700', desc:'離樂沙托約 300m。評論數最多的一間，洗頭很划算；也有洗頭＋臉部護理套餐，可以加酪梨髮膜', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0360329, lng:105.8484603, query:'Non La Healing Spa 21 Thuoc Bac Hanoi'},
+{id:'s2', cat:'spa', name:'Nap Spa', zh:'Nap 養生洗頭', rating:4.9, count:'1,600', desc:'離樂沙托約 200m，最近的一間。招牌是 Nourishing Shampoo 養生洗頭，按壓力道適中；開到半夜，晚上回飯店前也能去', hours:'09:00–24:00', sched:{all:[['09:00','24:00']]}, lat:21.0328753, lng:105.8499739, query:'Nap Spa 2 To Tich Hanoi'},
+{id:'s3', cat:'spa', name:'Thuận Nhiên Wellness', zh:'順然養生頭療', rating:4.9, count:'800', desc:'離樂沙托約 400m。專門做 head spa，洗頭＋按摩價格實惠；隔壁 65 號的 Lá Spa 評論不好，不要走錯', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0367097, lng:105.8471997, query:'Thuan Nhien Wellness Headspa 67B Hang Cot Hanoi'},
+{id:'s4', cat:'spa', name:'ILY Beauty Spa', zh:'ILY 頭療（Nguyễn Hữu Huân 店）', rating:4.9, count:'685', desc:'就在 Eliana 斜對面（約 40m）。head spa 套餐含背頸按摩和瀑布式洗頭，會幫忙吹整頭髮', hours:'09:00–22:00', sched:{all:[['09:00','22:00']]}, lat:21.0338976, lng:105.854518, query:'ILY Beauty Spa 35A Nguyen Huu Huan Hanoi'},
+{id:'s5', cat:'spa', name:'HIÊN Vietnamese Wellness Spa', zh:'HIÊN 越式養生 Spa', rating:4.9, count:'386', desc:'離 Eliana 約 200m，同一條街。新開的店，乾淨、員工英文好；有洗頭＋臉部護理組合', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.032503, lng:105.8543682, query:'HIEN Vietnamese Wellness Spa 86 Nguyen Huu Huan Hanoi'},
+{id:'s6', cat:'spa', name:'Monie Spa', zh:'Monie 養生洗頭', rating:4.9, count:'1,000', desc:'離 Eliana 約 250m。洗頭、腳底、肩頸按摩都有，開到凌晨 1 點', hours:'10:00–01:00', sched:{all:[['10:00','25:00']]}, lat:21.0331464, lng:105.8523306, query:'Monie Spa 36 Gia Ngu Hanoi'},
 // 美食
 {id:'f1', cat:'food', type:'pho', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條', hours:'06:00–21:45（週一、四到 21:00）', sched:{all:[['06:00','21:45']],1:[['06:00','21:00']],4:[['06:00','21:00']]}, lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
 {id:'f2', cat:'food', type:'pho', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜（越南航空也推薦）', hours:'06:00–11:00、17:00–21:30', sched:{all:[['06:00','11:00'],['17:00','21:30']]}, trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
@@ -1913,12 +1927,12 @@ renderPocket();
 
 function renderPocket(){
 pocketContainer.innerHTML = '';
-['food','cafe','shop'].filter(c=>pocketFilter==='all'||pocketFilter===c).forEach(cat=>{
+['food','cafe','shop','spa'].filter(c=>pocketFilter==='all'||pocketFilter===c).forEach(cat=>{
 const items = pocketItems.filter(p=>p.cat===cat);
 const done = items.filter(p=>pocketState[p.id]).length;
 const group = document.createElement('div');
 group.className = 'todo-group';
-group.innerHTML = `<h3>${{food:'🍜',cafe:'☕',shop:'🛍'}[cat]} ${pocketCatLabel[cat]} <span class="count">${done}/${items.length}</span></h3>`;
+group.innerHTML = `<h3>${{food:'🍜',cafe:'☕',shop:'🛍',spa:'💆'}[cat]} ${pocketCatLabel[cat]} <span class="count">${done}/${items.length}</span></h3>`;
 const addRow = p=>{
 const checked = !!pocketState[p.id];
 const row = document.createElement('div');
