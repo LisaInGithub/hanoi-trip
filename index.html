@@ -1656,19 +1656,43 @@ if(exact) return exact;
 const prefix = langCode.split('-')[0];
 return cachedVoices.find(v=>v.lang && v.lang.split(/[-_]/)[0] === prefix) || null;
 }
+let ttsAudio = null;
+function speakFallback(text, targetLang){
+// 裝置沒有該語言的聲音時，改用線上語音（需要網路）
+const tl = targetLang.split('-')[0] === 'zh' ? 'zh-TW' : targetLang.split('-')[0];
+const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(text.slice(0, 200));
+try{ if(ttsAudio){ ttsAudio.pause(); } }catch(e){}
+ttsAudio = new Audio(url);
+const p = ttsAudio.play();
+if(p && p.catch) p.catch(()=>toast(voiceHint(targetLang)));
+}
+function voiceHint(targetLang){
+if(targetLang.startsWith('vi')) return '找不到越南語聲音：iPhone 到「設定 → 輔助使用 → 朗讀內容 → 聲音」下載越南語，或直接把畫面給對方看';
+return '播放失敗，可以直接把畫面給對方看';
+}
 function speakText(text, langCode){
 if(!text) return;
-if(!('speechSynthesis' in window)){ toast('這台裝置不支援語音播放，可以直接把畫面給對方看'); return; }
 const targetLang = speechLangMap[langCode] || 'en-US';
+if(!('speechSynthesis' in window)){ speakFallback(text, targetLang); return; }
+const synth = window.speechSynthesis;
 const voice = findVoice(targetLang);
-window.speechSynthesis.cancel();
-setTimeout(()=>{
+if(!voice && cachedVoices.length){ speakFallback(text, targetLang); return; }
+// iOS 只允許在點擊當下直接呼叫 speak，不能放進 setTimeout
+if(synth.speaking || synth.pending) synth.cancel();
+synth.resume();
 const utter = new SpeechSynthesisUtterance(text);
 utter.lang = targetLang;
 if(voice) utter.voice = voice;
-utter.onerror = ()=>toast('播放失敗，可以直接把畫面給對方看');
-window.speechSynthesis.speak(utter);
-}, 80);
+utter.rate = targetLang.startsWith('vi') ? 0.9 : 1;
+let started = false;
+utter.onstart = ()=>{ started = true; };
+utter.onerror = (e)=>{
+if(e && (e.error === 'interrupted' || e.error === 'canceled')) return;
+speakFallback(text, targetLang);
+};
+synth.speak(utter);
+// 有些 iPhone 會靜靜地不出聲，1.5 秒沒開始就改用線上語音
+setTimeout(()=>{ if(!started && !synth.speaking){ synth.cancel(); speakFallback(text, targetLang); } }, 1500);
 }
 
 /* ---------------- SPEECH: recognition ---------------- */
