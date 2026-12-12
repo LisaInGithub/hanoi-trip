@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hanoi-trip-v27';
+const CACHE_NAME = 'hanoi-trip-v28';
 const ASSETS = [
   './',
   './index.html',

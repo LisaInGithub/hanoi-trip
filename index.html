@@ -1294,6 +1294,7 @@ const GRAB = {
 "Anbien Eatery D5A Tran Thai Tong Cau Giay": "Anbien Eatery, D5A Trần Thái Tông, Cầu Giấy, Hà Nội",
 "Bun Oc ba Luong 195 Khuong Thuong Hanoi": "Bún Ốc bà Lương, 195 Khương Thượng, Đống Đa, Hà Nội",
 "Bun oc co Hue 26 Dang Dung Ba Dinh": "Bún ốc cô Huê, 26 Đặng Dung, Ba Đình, Hà Nội",
+"Pizza 4P's 43 Trang Tien Hanoi": "Pizza 4P's, 43 Tràng Tiền, Hoàn Kiếm, Hà Nội",
 "Cha ca Ha Thanh 32A Nguyen Van Huyen Cau Giay": "Chả cá Hà Thành, 32A Nguyễn Văn Huyên, Cầu Giấy, Hà Nội",
 "Ta Hien Street Hanoi": "Phố Tạ Hiện, Hoàn Kiếm, Hà Nội",
 "Tong Duy Tan Street Hanoi": "Phố Tống Duy Tân, Hoàn Kiếm, Hà Nội",
@@ -1793,7 +1794,7 @@ const packingList = makeChecklist(packingGroups, 'packingContainer', 'packingBad
 const pocketCatLabel = {food:'美食', cafe:'咖啡', shop:'購物', spa:'洗頭按摩'};
 const foodTypes = [
 ['pho','🍜 河粉'],['bun','🥢 米線'],['chaca','🐟 烤魚'],['snack','🥖 小吃早餐'],
-['viet','🍲 越南菜餐廳'],['seafood','🦀 海鮮・吃到飽'],['veg','🥬 蔬食'],['fine','🌟 米其林套餐'],['dessert','🍦 甜點'],['street','🍻 美食街']
+['viet','🍲 越南菜餐廳'],['seafood','🦀 海鮮・吃到飽'],['veg','🥬 蔬食'],['fine','🌟 米其林套餐'],['western','🍕 披薩・西式'],['dessert','🍦 甜點'],['street','🍻 美食街']
 ];
 const foodTypeLabel = Object.fromEntries(foodTypes);
 const pocketItems = [
@@ -1858,6 +1859,7 @@ const pocketItems = [
 {id:'f51', cat:'food', type:'street', name:'Phố Tạ Hiện', zh:'謝現啤酒街', rating:4.5, count:'729', desc:'晚上滿街小板凳喝啤酒、吃燒烤，熱鬧的背包客街，離還劍湖約 1.2 km（越南航空推薦）', hours:null, warn:'很吵很擠；這條街的價格比隔兩條街貴', src:'越南航空', lat:21.0348653, lng:105.8521099, query:'Ta Hien Street Hanoi'},
 {id:'f52', cat:'food', type:'street', name:'Phố Tống Duy Tân', zh:'宋維新美食街', desc:'整條街都是餐廳和小吃，離還劍湖約 1.4 km（越南航空推薦）', hours:null, src:'越南航空', lat:21.0293569, lng:105.8436357, query:'Tong Duy Tan Street Hanoi'},
 {id:'f53', cat:'food', type:'street', name:'Phố Gầm Cầu', zh:'橋下美食街', desc:'鐵路橋下一整排燒烤、火鍋，離還劍湖約 3.1 km（越南航空推薦）', hours:null, src:'越南航空', lat:21.0395309, lng:105.8488009, query:'Gam Cau Street Hanoi'},
+{id:'f54', cat:'food', type:'western', name:"Pizza 4P's Tràng Tiền", zh:'4P\'s 披薩（長錢街店）', rating:4.9, count:'2.7 萬', desc:'越南超紅的日式窯烤披薩，離 Eliana 約 1 km、在歌劇院附近。必點布拉塔起司披薩（可點半半：帕瑪火腿芝麻葉＋照燒牛）、蟹肉番茄奶油義大利麵，配自家 IPA 啤酒；兩人點一個半半披薩＋一份麵＋兩杯飲料剛好，每人約台幣 350–600（2p4c 部落格推薦）・43 Tràng Tiền', hours:'11:00–23:00', sched:{all:[['11:00','23:00']]}, warn:'一定要先訂位：官網或 Google Map 就能訂，不用越南電話，建議提早 3–7 天。沒訂位常要等 1–2 小時，週五和週末晚上會客滿', src:'2p4c', lat:21.0249846, lng:105.8542127, query:"Pizza 4P's 43 Trang Tien Hanoi"},
 // 咖啡
 {id:'c1', cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
 {id:'c2', cat:'cafe', name:'Cafe Đinh', zh:'丁咖啡', rating:4.6, count:'5,000', desc:'江咖啡家族開的，蛋咖啡約 3 萬越盾，要爬窄樓梯', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, lat:21.0320036, lng:105.8521694, query:'Cafe Dinh 13 Dinh Tien Hoang Hanoi'},
