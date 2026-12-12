@@ -1221,6 +1221,7 @@ const GRAB = {
 "Hadong Silk 102 Hang Gai Hanoi": "Hadong Silk, 102 Hàng Gai, Hoàn Kiếm, Hà Nội",
 "Hang Gai Street Hanoi": "Phố Hàng Gai, Hoàn Kiếm, Hà Nội",
 "Hang Bac Street Hanoi": "Phố Hàng Bạc, Hoàn Kiếm, Hà Nội",
+"Quang Huy Gemstone 130 Hang Bac Hanoi": "Quang Huy, 130 Hàng Bạc, Hoàn Kiếm, Hà Nội",
 "Hang Trong Street Hanoi": "Phố Hàng Trống, Hoàn Kiếm, Hà Nội",
 "LaboOn 30 Au Trieu Hanoi": "LaboOn, 30 Ấu Triệu, Hoàn Kiếm, Hà Nội",
 "Cerender Ceramics 11a Trang Thi Hanoi": "Cerender Ceramics, 11A Tràng Thi, Hoàn Kiếm, Hà Nội",
@@ -1797,12 +1798,12 @@ const foodTypes = [
 const foodTypeLabel = Object.fromEntries(foodTypes);
 const pocketItems = [
 // 洗頭按摩（越式洗頭 gội đầu dưỡng sinh，2026/12/12 查詢）
-{id:'s1', cat:'spa', name:'Nón Lá Healing Spa', zh:'斗笠療癒 Spa', rating:4.9, count:'3,700', desc:'離樂沙托約 300m。評論數最多的一間，洗頭很划算；也有洗頭＋臉部護理套餐，可以加酪梨髮膜', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0360329, lng:105.8484603, query:'Non La Healing Spa 21 Thuoc Bac Hanoi'},
-{id:'s2', cat:'spa', name:'Nap Spa', zh:'Nap 養生洗頭', rating:4.9, count:'1,600', desc:'離樂沙托約 200m，最近的一間。招牌是 Nourishing Shampoo 養生洗頭，按壓力道適中；開到半夜，晚上回飯店前也能去', hours:'09:00–24:00', sched:{all:[['09:00','24:00']]}, lat:21.0328753, lng:105.8499739, query:'Nap Spa 2 To Tich Hanoi'},
-{id:'s3', cat:'spa', name:'Thuận Nhiên Wellness', zh:'順然養生頭療', rating:4.9, count:'800', desc:'離樂沙托約 400m。專門做 head spa，洗頭＋按摩價格實惠；隔壁 65 號的 Lá Spa 評論不好，不要走錯', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0367097, lng:105.8471997, query:'Thuan Nhien Wellness Headspa 67B Hang Cot Hanoi'},
-{id:'s4', cat:'spa', name:'ILY Beauty Spa', zh:'ILY 頭療（Nguyễn Hữu Huân 店）', rating:4.9, count:'685', desc:'就在 Eliana 斜對面（約 40m）。head spa 套餐含背頸按摩和瀑布式洗頭，會幫忙吹整頭髮', hours:'09:00–22:00', sched:{all:[['09:00','22:00']]}, lat:21.0338976, lng:105.854518, query:'ILY Beauty Spa 35A Nguyen Huu Huan Hanoi'},
-{id:'s5', cat:'spa', name:'HIÊN Vietnamese Wellness Spa', zh:'HIÊN 越式養生 Spa', rating:4.9, count:'386', desc:'離 Eliana 約 200m，同一條街。新開的店，乾淨、員工英文好；有洗頭＋臉部護理組合', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.032503, lng:105.8543682, query:'HIEN Vietnamese Wellness Spa 86 Nguyen Huu Huan Hanoi'},
-{id:'s6', cat:'spa', name:'Monie Spa', zh:'Monie 養生洗頭', rating:4.9, count:'1,000', desc:'離 Eliana 約 250m。洗頭、腳底、肩頸按摩都有，開到凌晨 1 點', hours:'10:00–01:00', sched:{all:[['10:00','25:00']]}, lat:21.0331464, lng:105.8523306, query:'Monie Spa 36 Gia Ngu Hanoi'},
+{id:'h1', cat:'spa', name:'Nón Lá Healing Spa', zh:'斗笠療癒 Spa', rating:4.9, count:'3,700', desc:'離樂沙托約 300m。評論數最多的一間，洗頭很划算；也有洗頭＋臉部護理套餐，可以加酪梨髮膜', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0360329, lng:105.8484603, query:'Non La Healing Spa 21 Thuoc Bac Hanoi'},
+{id:'h2', cat:'spa', name:'Nap Spa', zh:'Nap 養生洗頭', rating:4.9, count:'1,600', desc:'離樂沙托約 200m，最近的一間。招牌是 Nourishing Shampoo 養生洗頭，按壓力道適中；開到半夜，晚上回飯店前也能去', hours:'09:00–24:00', sched:{all:[['09:00','24:00']]}, lat:21.0328753, lng:105.8499739, query:'Nap Spa 2 To Tich Hanoi'},
+{id:'h3', cat:'spa', name:'Thuận Nhiên Wellness', zh:'順然養生頭療', rating:4.9, count:'800', desc:'離樂沙托約 400m。專門做 head spa，洗頭＋按摩價格實惠；隔壁 65 號的 Lá Spa 評論不好，不要走錯', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0367097, lng:105.8471997, query:'Thuan Nhien Wellness Headspa 67B Hang Cot Hanoi'},
+{id:'h4', cat:'spa', name:'ILY Beauty Spa', zh:'ILY 頭療（Nguyễn Hữu Huân 店）', rating:4.9, count:'685', desc:'就在 Eliana 斜對面（約 40m）。head spa 套餐含背頸按摩和瀑布式洗頭，會幫忙吹整頭髮', hours:'09:00–22:00', sched:{all:[['09:00','22:00']]}, lat:21.0338976, lng:105.854518, query:'ILY Beauty Spa 35A Nguyen Huu Huan Hanoi'},
+{id:'h5', cat:'spa', name:'HIÊN Vietnamese Wellness Spa', zh:'HIÊN 越式養生 Spa', rating:4.9, count:'386', desc:'離 Eliana 約 200m，同一條街。新開的店，乾淨、員工英文好；有洗頭＋臉部護理組合', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.032503, lng:105.8543682, query:'HIEN Vietnamese Wellness Spa 86 Nguyen Huu Huan Hanoi'},
+{id:'h6', cat:'spa', name:'Monie Spa', zh:'Monie 養生洗頭', rating:4.9, count:'1,000', desc:'離 Eliana 約 250m。洗頭、腳底、肩頸按摩都有，開到凌晨 1 點', hours:'10:00–01:00', sched:{all:[['10:00','25:00']]}, lat:21.0331464, lng:105.8523306, query:'Monie Spa 36 Gia Ngu Hanoi'},
 // 美食
 {id:'f1', cat:'food', type:'pho', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條', hours:'06:00–21:45（週一、四到 21:00）', sched:{all:[['06:00','21:45']],1:[['06:00','21:00']],4:[['06:00','21:00']]}, lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
 {id:'f2', cat:'food', type:'pho', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜（越南航空也推薦）', hours:'06:00–11:00、17:00–21:30', sched:{all:[['06:00','11:00'],['17:00','21:30']]}, trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
@@ -1875,6 +1876,7 @@ const pocketItems = [
 {id:'s2', cat:'shop', name:'Hanoi Weekend Night Market', zh:'古街週末夜市', rating:4.3, count:'250', desc:'從 Hàng Đào 街開始，先逛一圈比價再殺價', hours:'週五～日 18:00–23:00', sched:{all:[],5:[['18:00','23:00']],6:[['18:00','23:00']],0:[['18:00','23:00']]}, trip:'同春夜市', lat:21.03235, lng:105.8514391, query:'Hanoi Weekend Night Market 104 Hang Dao'},
 {id:'s3', cat:'shop', name:'Phố Hàng Gai', zh:'絲綢街', desc:'絲綢、服飾、紀念品', hours:'街道，各店時間不同', trip:'Hàng Gai 絲綢街', lat:21.0322043, lng:105.8504454, query:'Hang Gai Street Hanoi'},
 {id:'s4', cat:'shop', name:'Phố Hàng Bạc', zh:'銀街', desc:'銀飾店集中，也有換匯店', hours:'街道，各店時間不同', lat:21.0338283, lng:105.8527402, query:'Hang Bac Street Hanoi'},
+{id:'s11', cat:'shop', name:'Quang Huy Gemstone', zh:'廣輝金店（換錢）', rating:4.7, count:'1,000', desc:'銀街 130 號的金飾珠寶店，遊客多來這裡換錢：匯率會寫在紙上給你看，不用出示證件・電話 024 3826 7117', hours:'08:00–21:30', sched:{all:[['08:00','21:30']]}, warn:'有評論說隔壁店匯率更好，換之前先比一下', lat:21.0341679, lng:105.850923, query:'Quang Huy Gemstone 130 Hang Bac Hanoi'},
 {id:'s5', cat:'shop', name:'Phố Hàng Mã', zh:'紙品街', desc:'節慶裝飾、燈籠，聖誕節很熱鬧', hours:'街道，各店時間不同', trip:'Hàng Mã 聖誕街', lat:21.0366791, lng:105.8478172, query:'Hang Ma Street Hanoi'},
 {id:'s6', cat:'shop', name:'Phố Hàng Trống', zh:'鼓街', desc:'藝術品、畫作和紀念品，在還劍湖西北側', hours:'街道，各店時間不同', warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Hang Trong Street Hanoi'},
 {id:'s7', cat:'shop', name:'Collective Memory', zh:'在地選物店', rating:4.7, count:'350', desc:'設計感紀念品、香氛、茶和醬料，在大教堂旁', hours:'10:00–18:30', sched:{all:[['10:00','18:30']]}, lat:21.0283763, lng:105.8496505, query:'Collective Memory 12 Nha Chung Hanoi'},
