@@ -825,7 +825,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 
 <!-- ================= POCKET LIST ================= -->
 <section class="panel" id="panel-pocket">
-<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點，以及住宿附近高評分的越式洗頭（gội đầu dưỡng sinh）店。⭐ 是 Google 評分（2026/12/6、12/12 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
+<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點，以及住宿附近高評分的越式洗頭（gội đầu dưỡng sinh）店。⭐ 是 Google 評分（2026/12/6、12/12、12/16 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
 <div class="pocket-filter">
 <button data-cat="all" class="active">全部</button>
 <button data-cat="food">🍜 美食</button>
@@ -1271,6 +1271,7 @@ const GRAB = {
 "Blackbird Coffee 5 Chan Cam Hanoi": "Blackbird Coffee, 5 Chân Cầm, Hoàn Kiếm, Hà Nội",
 "All Day Coffee 37 Quang Trung Hanoi": "All Day Coffee, 37 Quang Trung, Hoàn Kiếm, Hà Nội",
 "Reng Reng Cafe 12B Ly Nam De Hanoi": "Reng Reng Café, 12B Lý Nam Đế, Hoàn Kiếm, Hà Nội",
+"Phuc Long 82 Hang Dieu Hanoi": "Phúc Long Coffee & Tea, 82-84 Hàng Điếu, Hoàn Kiếm, Hà Nội",
 "Collective Memory 12 Nha Chung Hanoi": "Collective Memory, 12 Nhà Chung, Hoàn Kiếm, Hà Nội",
 "Hanoia House 38 Hang Dao Hanoi": "Hanoia House, 38 Hàng Đào, Hoàn Kiếm, Hà Nội",
 "Bat Trang Ceramic Village Gia Lam Hanoi": "Làng gốm Bát Tràng, Gia Lâm, Hà Nội",
@@ -1897,6 +1898,7 @@ const pocketItems = [
 {id:'c10', cat:'cafe', name:'Blackbird Coffee', zh:'黑鳥咖啡', rating:4.7, count:'1,200', desc:'自家烘豆，推椰子咖啡 Coconut Chunky Bird', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, lat:21.0303182, lng:105.8485126, query:'Blackbird Coffee 5 Chan Cam Hanoi'},
 {id:'c11', cat:'cafe', name:'All Day Coffee', zh:'全日咖啡', rating:4.7, count:'3,600', desc:'空間大、安靜，可以掃碼點餐', hours:'07:00–23:00', sched:{all:[['07:00','23:00']]}, lat:21.0205794, lng:105.8483609, query:'All Day Coffee 37 Quang Trung Hanoi'},
 {id:'c12', cat:'cafe', name:'Reng Reng Café', zh:'叮鈴咖啡', rating:4.4, count:'900', desc:'精品咖啡，招牌 Bà Nà，約 4.5 萬越盾；店裡要保持安靜', hours:'週二～五 08:00–14:00、週末 08:00–17:00、週一公休', sched:{all:[['08:00','14:00']],6:[['08:00','17:00']],0:[['08:00','17:00']],1:[]}, warn:'週一（12/28）公休，平日下午 2 點就關', lat:21.0385455, lng:105.8450397, query:'Reng Reng Cafe 12B Ly Nam De Hanoi'},
+{id:'c13', cat:'cafe', name:'Phúc Long', zh:'福隆奶茶（Hàng Điếu 旗艦店）', rating:4.0, count:'1,700', desc:'離樂沙托約 200m。很多脆友推的越南必喝奶茶，茶味比較厚重，平常喝奶味派的人也覺得好喝。整棟綠柱橘窗的弧形樓，很好拍・82-84 Hàng Điếu', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, src:'Threads', lat:21.0321337, lng:105.8467322, query:'Phuc Long 82 Hang Dieu Hanoi'},
 // 購物
 {id:'s1', cat:'shop', name:'Chợ Đồng Xuân', zh:'同春市場', desc:'河內最大的傳統批發市場，買伴手禮、乾貨', hours:null, trip:'同春市場', lat:21.0381434, lng:105.8500387, query:'Dong Xuan Market Hanoi'},
 {id:'s2', cat:'shop', name:'Hanoi Weekend Night Market', zh:'古街週末夜市', rating:4.3, count:'250', desc:'從 Hàng Đào 街開始，先逛一圈比價再殺價', hours:'週五～日 18:00–23:00', sched:{all:[],5:[['18:00','23:00']],6:[['18:00','23:00']],0:[['18:00','23:00']]}, trip:'同春夜市', lat:21.03235, lng:105.8514391, query:'Hanoi Weekend Night Market 104 Hang Dao'},
