@@ -1107,14 +1107,15 @@ tag:"河內", tagColor:"var(--rust)", hotel:"✅ Eliana Robusta Hotel（12/26–
 maps:[
 {label:"火爐監獄", query:"Hoa Lo Prison Relic"},
 {label:"Cerender Ceramics 本店", query:"Cerender Ceramics 11a Trang Thi Hanoi"},
-{label:"同春市場", query:"Dong Xuan Market Hanoi"}
+{label:"同春市場", query:"Dong Xuan Market Hanoi"},
+{label:"Pizza 4P's Hoàng Thành Tower", query:"Pizza 4P's Hoang Thanh Tower 114 Mai Hac De Hanoi"}
 ],
 body:[
 {h:"上午", items:["09:00 出門，到火爐監獄（08:00–17:00，建議租語音導覽，約 1.5 小時）","10:45 🛍️ Cerender Ceramics 本店（11a Tràng Thi，兩層樓）","河內歌劇院就在附近，想拍照再順路過去（只看外觀）"]},
 {h:"下午", items:["午餐","14:00 同春市場買伴手禮（16:00 後陸續收攤，早點去）","🛍️ 回程順路逛 Hàng Gai 絲綢街（絲巾、睡衣）"]},
-{h:"晚上", items:["最後一晚，回飯店打包"]}
+{h:"晚上", items:["先回飯店放伴手禮，18:00 左右叫 Grab 出發（直線約 2.5 km，下班時間可能塞車）","🍕 18:30 晚餐：Pizza 4P's Hoàng Thành Tower（114 Mai Hắc Đế，1–2 樓）✅ 已訂位 3 位","最後一晚，吃完回飯店打包"]}
 ],
-note:"伴手禮今天買完，明天早上就要去機場"
+note:"✅ Pizza 4P's 已訂 18:30、3 位；伴手禮今天買完，明天早上就要去機場"
 },
 {
 date:"12/29", iso:"2026-12-29", week:"二", title:"河內 → 回台", loc:"內排國際機場",
@@ -1296,6 +1297,7 @@ const GRAB = {
 "Bun Oc ba Luong 195 Khuong Thuong Hanoi": "Bún Ốc bà Lương, 195 Khương Thượng, Đống Đa, Hà Nội",
 "Bun oc co Hue 26 Dang Dung Ba Dinh": "Bún ốc cô Huê, 26 Đặng Dung, Ba Đình, Hà Nội",
 "Pizza 4P's 43 Trang Tien Hanoi": "Pizza 4P's, 43 Tràng Tiền, Hoàn Kiếm, Hà Nội",
+"Pizza 4P's Hoang Thanh Tower 114 Mai Hac De Hanoi": "Pizza 4P's Hoàng Thành Tower, 114 Mai Hắc Đế, Hai Bà Trưng, Hà Nội",
 "Cha ca Ha Thanh 32A Nguyen Van Huyen Cau Giay": "Chả cá Hà Thành, 32A Nguyễn Văn Huyên, Cầu Giấy, Hà Nội",
 "Ta Hien Street Hanoi": "Phố Tạ Hiện, Hoàn Kiếm, Hà Nội",
 "Tong Duy Tan Street Hanoi": "Phố Tống Duy Tân, Hoàn Kiếm, Hà Nội",
@@ -1468,6 +1470,7 @@ const mapPoints = [
 {name:"Sen Tràng An", day:"12/23", color:C.food, kind:"eat", lat:21.032733, lng:105.8538665, note:"有冷氣的越南菜", region:"hanoi", query:"Sen Trang An 47B Hang Be Hanoi"},
 {name:"Café Giảng", day:"12/23", color:C.food, kind:"eat", lat:21.0334664, lng:105.854518, note:"蛋咖啡老店", region:"hanoi", query:"Cafe Giang 39 Nguyen Huu Huan Hanoi"},
 {name:"Cộng Cà Phê 大教堂", day:"12/24", color:C.food, kind:"eat", lat:21.0288138, lng:105.8496411, note:"椰子咖啡", region:"hanoi", query:"Cong Cafe Nha Tho 27 Nha Tho Hanoi"},
+{name:"Pizza 4P's Hoàng Thành", day:"12/28 晚餐", color:C.food, kind:"eat", lat:21.0114871, lng:105.8507596, note:"✅ 已訂 12/28 18:30，3 位", region:"hanoi", query:"Pizza 4P's Hoang Thanh Tower 114 Mai Hac De Hanoi"},
 ];
 
 const dayGroups = [
@@ -1476,7 +1479,7 @@ const dayGroups = [
 {date:"12/25", title:"下龍灣 Day 1", color:C.bay, points:["🏨 樂沙托飯店","下龍灣"]},
 {date:"12/26", title:"下龍灣 → 木偶戲", color:C.bay, points:["下龍灣","🏨 樂沙托飯店","🏨 Eliana Robusta","昇龍水上木偶劇院","同春夜市","Hàng Mã 聖誕街","Bánh Mì 25"]},
 {date:"12/27", title:"逛街購物日＋火車街", color:C.shop, points:["🏨 Eliana Robusta","Lotte Mall West Lake","Star Kitchen 星廚","火車街","Hàng Da 市場","同春夜市"]},
-{date:"12/28", title:"火爐監獄＋同春市場", color:C.old, points:["🏨 Eliana Robusta","火爐監獄","Cerender Ceramics","河內歌劇院","同春市場","Hàng Gai 絲綢街"]},
+{date:"12/28", title:"火爐監獄＋同春市場", color:C.old, points:["🏨 Eliana Robusta","火爐監獄","Cerender Ceramics","河內歌劇院","同春市場","Hàng Gai 絲綢街","Pizza 4P's Hoàng Thành"]},
 {date:"12/29", title:"河內 → 回台", color:C.old, points:["🏨 Eliana Robusta","內排國際機場 T2"]},
 ];
 
