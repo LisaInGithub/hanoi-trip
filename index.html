@@ -236,6 +236,17 @@ color:var(--ink-soft); margin:14px 0 6px;
 .day-body h4:first-child{margin-top:0;}
 .day-body ul{margin:0;padding-left:18px;font-size:13.5px;}
 .day-body li{margin-bottom:4px;}
+.meals{border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.meal{display:flex;gap:12px;padding:10px 12px;}
+.meal + .meal{border-top:1px solid var(--line);}
+.meal-when{flex:0 0 58px;font-size:13px;color:var(--ink);}
+.meal-when span{display:block;font-size:11.5px;color:var(--ink-soft);}
+.meal-main{flex:1;min-width:0;}
+.meal-dish{font-size:14px;font-weight:700;color:var(--ink);}
+.meal-vi{font-size:12.5px;color:var(--ink-soft);}
+.meal-shop{font-size:13px;margin-top:3px;}
+.meal-note,.meal-alt{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+.meal a{color:var(--sky-deep);text-decoration:none;}
 .map-links{margin:0;padding-left:0;list-style:none;}
 .map-links li{margin-bottom:5px;}
 .map-links a{
@@ -1013,7 +1024,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </main>
 
 <footer style="text-align:center;font-size:11px;color:var(--ink-soft);padding:8px 0 12px;">
-行程手冊 v1.12 ・ 更新於 2026-12-12 11:45（台北時間）
+行程手冊 v1.13 ・ 更新於 2026-12-19 13:50（台北時間）
 </footer>
 
 <script>
@@ -1029,7 +1040,7 @@ maps:[
 body:[
 {h:"航班", items:["JX715 星宇航空 11:40 台北桃園(T2) → 13:55 河內內排(T2)，飛行 3 小時 15 分"]},
 {h:"下午", items:["入境、領行李，在機場換一點越盾／買 SIM 卡","叫 Grab 到老城區飯店（約 45–60 分鐘），預計 15:30–16:00 抵達"]},
-{h:"傍晚・晚上", items:["還劍湖散步（玉山祠想進去再買票，平日開到 19:00）","🍜 晚餐：Bún chả Cội 或 Sen Tràng An（都在湖東邊）","☕ Café Giảng 蛋咖啡"]}
+{h:"傍晚・晚上", items:["還劍湖散步（玉山祠想進去再買票，平日開到 19:00）","🍜 晚餐：Bún chả Cội 烤肉米線","☕ Café Giảng 蛋咖啡"]}
 ],
 note:"第一天不要排太滿，抵達時間會受入境排隊影響"
 },
@@ -1051,8 +1062,8 @@ body:[
 "出來順路看一柱廟（就在旁邊、免費，10 分鐘）",
 "約 11:00 叫 Grab 回老城區"
 ]},
-{h:"下午", items:["午餐後回飯店休息","🛍️ 慢慢逛大教堂一帶：Cerender 陶瓷分店（24 Hàng Trống）、LaboOn 棉麻服飾（30 Ấu Triệu）"]},
-{h:"晚上", items:["🎄 平安夜：河內大教堂一帶很熱鬧，人多注意隨身物品","☕ Cộng Cà Phê 大教堂店：窗邊看教堂，喝椰子咖啡"]}
+{h:"下午", items:["🍜 午餐：Bún Bò Nam Bộ Bách Phương 牛肉拌米線，吃完回飯店休息","🛍️ 慢慢逛大教堂一帶：Cerender 陶瓷分店（24 Hàng Trống）、LaboOn 棉麻服飾（30 Ấu Triệu）"]},
+{h:"晚上", items:["🍽️ 晚餐：Madame Hiền（建議先訂位）","🎄 平安夜：河內大教堂一帶很熱鬧，人多注意隨身物品","☕ Cộng Cà Phê 大教堂店：窗邊看教堂，喝椰子咖啡"]}
 ],
 note:"陵寢 11:00 就關門，越晚到越可能排不到；隊伍太長的話可以改 08:30 出門。服裝：長褲／過膝裙、有袖上衣、包鞋，入內前脫帽、拿下墨鏡；不能帶食物飲料，裡面禁止拍照"
 },
@@ -1079,8 +1090,9 @@ body:[
 {h:"上午・下午", items:["遊輪行程、下船","接駁回到樂沙托飯店（23 Hàng Thiếc），拿寄放的行李","走路約 10 分鐘或叫 Grab 到 Eliana Robusta（40 Nguyễn Hữu Huân，約 650m），14:00 後 check-in、休息"]},
 {h:"晚上", items:[
 "🎭 ✅ 18:30 昇龍水上木偶戲（已訂票）・還劍湖北岸 57B Đinh Tiên Hoàng，約 50 分鐘；從 Eliana Robusta 走路約 5 分鐘，18:15 前到",
+"🍜 晚餐：Phở Thìn Bờ Hồ 炒牛肉河粉湯（散場後過去）",
 "看完想逛再去同春週末夜市＋Hàng Mã 聖誕街（累了就跳過，明天晚上還有）",
-"🍜 宵夜：Bánh Mì 25"
+"🥖 宵夜：Bánh Mì 25（21:00 關門）"
 ]}
 ],
 note:"✅ 木偶戲已訂 12/26 18:30 場；劇場冷氣強，帶件外套"
@@ -1095,9 +1107,9 @@ maps:[
 {label:"Hàng Da 市場", query:"Cho Hang Da Hanoi"}
 ],
 body:[
-{h:"上午", items:["09:00 出門，叫 Grab 到 Lotte Mall West Lake（約 20 分鐘，09:30 開門）","逛街＋午餐，地下樓 Lotte Mart 買零食伴手禮"]},
+{h:"上午", items:["09:00 出門，叫 Grab 到 Lotte Mall West Lake（約 20 分鐘，09:30 開門）","逛街，地下樓 Lotte Mart 買零食伴手禮","🦀 午餐：Sen Tây Hồ 海鮮吃到飽（要先訂位），或在商場美食街吃"]},
 {h:"下午", items:["14:00 叫 Grab 回老城區（約 20 分鐘），先回飯店放戰利品","🛍️ Star Kitchen 星廚伴手禮（可以試吃）","🚂 火車街（Trần Phú 段，在咖啡店坐著等火車）","🛍️ Hàng Da 市場（陶瓷、乾貨）","三個點走路都在 5 分鐘內"]},
-{h:"晚上", items:["週末最後一晚：行人徒步區＋夜市（想逛再去）"]}
+{h:"晚上", items:["🐟 晚餐：Chả Cá Thăng Long 薑黃烤魚（6B Đường Thành）","週末最後一晚：行人徒步區＋夜市（想逛再去）"]}
 ],
 note:"火車街要點飲料才能坐，先跟咖啡店問好火車經過的時間或預約座位"
 },
@@ -1112,7 +1124,7 @@ maps:[
 ],
 body:[
 {h:"上午", items:["09:00 出門，到火爐監獄（08:00–17:00，建議租語音導覽，約 1.5 小時）","10:45 🛍️ Cerender Ceramics 本店（11a Tràng Thi，兩層樓）","河內歌劇院就在附近，想拍照再順路過去（只看外觀）"]},
-{h:"下午", items:["午餐","14:00 同春市場買伴手禮（16:00 後陸續收攤，早點去）","🛍️ 回程順路逛 Hàng Gai 絲綢街（絲巾、睡衣）"]},
+{h:"下午", items:["🍽️ 11:30 午餐：Quán Ăn Ngon（離火爐監獄很近）","14:00 同春市場買伴手禮（16:00 後陸續收攤，早點去）","🛍️ 回程順路逛 Hàng Gai 絲綢街（絲巾、睡衣）"]},
 {h:"晚上", items:["先回飯店放伴手禮，18:00 左右叫 Grab 出發（直線約 2.5 km，下班時間可能塞車）","🍕 18:30 晚餐：Pizza 4P's Hoàng Thành Tower（114 Mai Hắc Đế，1–2 樓）✅ 已訂位 3 位","最後一晚，吃完回飯店打包"]}
 ],
 note:"✅ Pizza 4P's 已訂 18:30、3 位；伴手禮今天買完，明天早上就要去機場"
@@ -1123,11 +1135,56 @@ tag:"回程", tagColor:"var(--rust)", hotel:"回程（記得從 Eliana Robusta H
 maps:[{label:"內排國際機場", query:"Noi Bai International Airport Terminal 2"}],
 body:[
 {h:"航班", items:["JX716 星宇航空 13:05 河內內排(T2) → 16:45 台北桃園(T2)，飛行 2 小時 40 分"]},
-{h:"上午", items:["🍜 最後一頓：飯店附近吃河粉或 Bánh Mì 25","10:00 從飯店出發（Grab 約 45–60 分鐘）","11:00 前到機場報到"]}
+{h:"上午", items:["🍜 最後一頓：Phở Gia Truyền Bát Đàn 牛肉河粉，或 Bánh Mì 25 外帶","10:00 從飯店出發（Grab 約 45–60 分鐘）","11:00 前到機場報到"]}
 ],
 note:"這天不排景點"
 },
 ];
+
+/* 每天每一餐的建議：dish 點什麼、vi 越南文菜名（給店員看）、name/q 店家、alt 備案 */
+const meals = {
+"2026-12-23":[
+{t:"早餐", time:"出門前", dish:"在家或桃園機場簡單吃", note:"11:40 起飛，先墊一下胃"},
+{t:"午餐", time:"飛機上", dish:"星宇機上餐點", note:"13:55 降落，到飯店大約 16:00，不夠飽可以在機場先買點心"},
+{t:"晚餐", time:"18:00", dish:"烤肉米線＋炸春捲", vi:"Bún chả、Nem rán", name:"Bún chả Cội", q:"Bun cha Coi 57 Nguyen Huu Huan Hanoi", note:"河內代表菜：烤肉泡在酸甜魚露湯裡，米線和生菜沾著吃；店裡有套餐", alt:{dish:"牛肉河粉、烤海鮮", name:"Sen Tràng An", q:"Sen Trang An 47B Hang Be Hanoi"}},
+{t:"甜點", time:"19:30", dish:"蛋咖啡", vi:"Cà phê trứng", name:"Café Giảng", q:"Cafe Giang 39 Nguyen Huu Huan Hanoi", note:"跟 Bún chả Cội 同一條街，入口在窄巷裡"}
+],
+"2026-12-24":[
+{t:"早餐", time:"08:30", dish:"雞肉河粉", vi:"Phở gà", name:"Huyền Hương 雞肉河粉", q:"Huyen Huong Chicken Pho 20 Bao Khanh Hanoi", note:"清湯、放養雞，排陵寢前先暖胃", alt:{dish:"飯店早餐（房價已含）"}},
+{t:"午餐", time:"11:30", dish:"南部牛肉拌米線＋炸春捲", vi:"Bún bò Nam Bộ、Nem rán", name:"Bún Bò Nam Bộ Bách Phương", q:"Bun Bo Nam Bo 73 Hang Dieu Hanoi", note:"先把碗底醬汁拌勻再擠檸檬，一碗約 7.5 萬越盾；離樂沙托很近，吃完回去休息", alt:{dish:"焦糖滷肉、炸春捲、蟹肉湯（米其林一星，要先訂位）", name:"Tầm Vị", q:"Tam Vi 4b Yen The Hanoi"}},
+{t:"晚餐", time:"18:00", dish:"平安夜大餐：柚子沙拉、炸春捲、滷五花肉、炒空心菜", vi:"Nộm bưởi、Nem rán、Thịt kho、Rau muống xào", name:"Madame Hiền", q:"Madame Hien 48 Hang Be Hanoi", note:"老洋房、有冷氣，也有套餐；平安夜人多，建議先訂位", alt:{dish:"越南菜拼盤，店員會教你怎麼包", name:"MẸT 2 號店", q:"MET Vietnamese Restaurant Vegetarian Met 2 42 Luong Van Can Hanoi"}},
+{t:"飲料", time:"晚上", dish:"椰子咖啡", vi:"Cà phê cốt dừa", name:"Cộng Cà Phê 大教堂店", q:"Cong Cafe Nha Tho 27 Nha Tho Hanoi"}
+],
+"2026-12-25":[
+{t:"早餐", time:"接駁前", dish:"樂沙托飯店早餐（房價已含）", note:"如果接駁太早來不及吃，前一晚先問櫃台能不能準備外帶早餐"},
+{t:"午餐", time:"登船後", dish:"船上午餐：越式＋西式料理", note:"一般約 12:30 開始，時間以遊輪通知為準"},
+{t:"晚餐", time:"約 19:30", dish:"船上晚餐，有海鮮就先吃海鮮", note:"下龍灣名產是手打花枝餅（Chả mực），船上或碼頭看到可以試；不吃海鮮或會過敏，先用微信告訴遊輪"}
+],
+"2026-12-26":[
+{t:"早餐", time:"太極後", dish:"船上早餐或輕食", note:"網路上的行程有的寫早餐、有的只寫早午餐，上船時問一下"},
+{t:"午餐", time:"約 09:45", dish:"船上早午餐", note:"下船前最後一餐，吃飽一點，回到河內大概下午了"},
+{t:"點心", time:"16:00", dish:"糯米飯，兩人分一份", vi:"Xôi", name:"Xôi Yến", q:"Xoi Yen 35B Nguyen Huu Huan Hanoi", note:"跟 Eliana 同一條街，看戲前先墊胃"},
+{t:"晚餐", time:"19:30", dish:"炒牛肉河粉湯", vi:"Phở bò tái lăn", name:"Phở Thìn Bờ Hồ", q:"Pho Thin Bo Ho 19 Hang Voi Hanoi", note:"木偶戲散場後過去，開到 22:00，一碗約 10 萬越盾", alt:{dish:"炸豆腐米線配蝦醬（怕味道重可以換醬）", name:"Bún Đậu Gốc Đa", q:"Bun dau Goc Da 4 Ngo Gach Hanoi"}},
+{t:"宵夜", time:"21:00 前", dish:"越式法國麵包", vi:"Bánh mì", name:"Bánh Mì 25", q:"Banh Mi 25 Hang Ca Hanoi", note:"21:00 關門，去夜市前先買", alt:{dish:"烤肉法國麵包（開到 23:00）", name:"Bánh Mì Đức Long", q:"Banh My Duc Long Kebab 5 Luong Ngoc Quyen Hanoi"}}
+],
+"2026-12-27":[
+{t:"早餐", time:"07:45", dish:"蒸粉卷（豬肉木耳餡）", vi:"Bánh cuốn", name:"Bánh Cuốn Thanh Vân", q:"Banh Cuon Gia Truyen Thanh Van 14 Hang Ga Hanoi", note:"米其林推薦，07:00 開", alt:{dish:"飯店早餐（房價已含）"}},
+{t:"午餐", time:"11:30", dish:"海鮮吃到飽：螃蟹、生蠔、炭烤", name:"Sen Tây Hồ", q:"Sen Tay Ho Buffet 614 Lac Long Quan Hanoi", note:"離 Lotte Mall 很近；週末午餐約 49 萬越盾（未含稅和飲料），12/26 前打 1900 6607 訂位", alt:{dish:"商場美食街，逛街不用換地方", name:"Lotte Mall West Lake", q:"Lotte Mall West Lake Hanoi"}},
+{t:"飲料", time:"下午", dish:"火車街點一杯咖啡，坐著等火車", vi:"Cà phê sữa đá（冰煉乳咖啡）", name:"火車街", q:"Train Street Hanoi coffee 2 Tran Phu"},
+{t:"晚餐", time:"18:30", dish:"薑黃烤魚鍋，配米線、蒔蘿、花生", vi:"Chả cá", name:"Chả Cá Thăng Long（6B Đường Thành）", q:"Cha Ca Thang Long 6B Duong Thanh Hanoi", note:"河內名菜、米其林必比登，跟 Star Kitchen 同一條街；桌邊煎會噴油，不要穿白衣服，蝦醬可以換魚露", alt:{dish:"雞肉乾拌河粉（中午吃太飽就吃這個）", name:"Phở Gà Nguyệt", q:"Pho Ga Nguyet 5b Phu Doan Hanoi"}}
+],
+"2026-12-28":[
+{t:"早餐", time:"08:00", dish:"Eliana 飯店早餐（房價已含）", note:"今天走的路多，在飯店吃最省時間"},
+{t:"午餐", time:"11:30", dish:"越式煎餅＋烤豬肉串＋炸春捲", vi:"Bánh xèo、Thịt nướng xiên、Nem rán", name:"Quán Ăn Ngon", q:"Quan An Ngon 18 Phan Boi Chau Hanoi", note:"離火爐監獄很近，菜單有照片；12:00 後很擠，早點到", alt:{dish:"番茄螃蟹米線", name:"Bún Riêu Huyền Thu", q:"Bun rieu Huyen Thu 2F Quang Trung Hanoi"}},
+{t:"晚餐", time:"18:30", dish:"布拉塔起司披薩（可點半半）＋蟹肉番茄奶油義大利麵", name:"Pizza 4P's Hoàng Thành Tower", q:"Pizza 4P's Hoang Thanh Tower 114 Mai Hac De Hanoi", note:"✅ 已訂位 3 位；三個人可以點一個大披薩、一份麵，再加一道前菜或沙拉"}
+],
+"2026-12-29":[
+{t:"早餐", time:"07:45", dish:"牛肉河粉，加油條", vi:"Phở bò、Quẩy", name:"Phở Gia Truyền Bát Đàn", q:"Pho Gia Truyen 49 Bat Dan Hanoi", note:"最後一碗河粉，常排隊，09:15 前要回飯店拿行李", alt:{dish:"越式法國麵包外帶", name:"Bánh Mì 25", q:"Banh Mi 25 Hang Ca Hanoi"}},
+{t:"午餐", time:"飛機上", dish:"星宇機上餐點", note:"有肉的法國麵包要在下飛機前吃完，肉類不能帶進台灣"},
+{t:"晚餐", time:"回台後", dish:"回家吃點清淡的", note:"16:45 抵達桃園"}
+]
+};
+const mealQueries = new Set(Object.values(meals).flat().map(m=>m.q).filter(Boolean));
 
 const todoGroups = [
 { name:"出發前必辦", items:[
@@ -1146,6 +1203,8 @@ const todoGroups = [
 "跟樂沙托確認：遊輪那晚可以寄放大行李到 12/26",
 "下龍灣集合時間（集合點 23 Hàng Thiếc；用微信問）",
 "遊輪 12/26 幾點回到河內（用微信問；會影響木偶戲場次）",
+"訂位：12/24 晚餐 Madame Hiền（平安夜，☎️ 024 3938 1588）",
+"訂位：12/27 午餐 Sen Tây Hồ 吃到飽（☎️ 1900 6607）",
 ]},
 { name:"行前採購", items:[
 "自備餐具",
@@ -1238,7 +1297,7 @@ const GRAB = {
 "Pho 10 Ly Quoc Su Hanoi": "Phở 10 Lý Quốc Sư, 10 Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
 "Pho Thin 13 Lo Duc Hanoi": "Phở Thìn, 13 Lò Đúc, Hai Bà Trưng, Hà Nội",
 "Bun Cha Huong Lien 24 Le Van Huu Hanoi": "Bún chả Hương Liên, 24 Lê Văn Hưu, Hai Bà Trưng, Hà Nội",
-"Cha Ca Thang Long 21 Duong Thanh Hanoi": "Chả Cá Thăng Long, 21 Đường Thành, Hoàn Kiếm, Hà Nội",
+"Cha Ca Thang Long 6B Duong Thanh Hanoi": "Chả Cá Thăng Long, 6B Đường Thành, Hoàn Kiếm, Hà Nội",
 "Cha Ca La Vong 14 Cha Ca Hanoi": "Chả Cá Lã Vọng, 14 Chả Cá, Hoàn Kiếm, Hà Nội",
 "Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi": "Bánh Cuốn Bà Hoành, 66 Tô Hiến Thành, Hai Bà Trưng, Hà Nội",
 "Bun Dau Hang Khay 27B Hang Khay Hanoi": "Bún Đậu Mắm Tôm Hàng Khay, 27B Hàng Khay, Hoàn Kiếm, Hà Nội",
@@ -1323,6 +1382,20 @@ const t = b.dataset.grab;
 copyText(t).then(()=>{ toast('已複製，到 Grab 目的地貼上：\n' + t); b.classList.add('copied'); setTimeout(()=>b.classList.remove('copied'), 1500); });
 }, true);
 
+function mealShop(m){ return m.name ? `<a href="${mapUrl(m.q)}" target="_blank" rel="noopener">📍 ${m.name}</a>` : ''; }
+function mealsHtml(iso){
+const list = meals[iso];
+if(!list) return '';
+return `<h4>🍽️ 今天吃什麼</h4><div class="meals">${list.map(m=>`<div class="meal">
+<div class="meal-when"><b>${m.t}</b><span>${m.time}</span></div>
+<div class="meal-main">
+<div class="meal-dish">${m.dish}</div>
+${m.vi?`<div class="meal-vi" lang="vi">${m.vi}</div>`:''}
+${m.name?`<div class="meal-shop">${mealShop(m)}${grabBtn(m.q)}</div>`:''}
+${m.note?`<div class="meal-note">${m.note}</div>`:''}
+${m.alt?`<div class="meal-alt">備案：${m.alt.dish}${m.alt.name?`・${mealShop(m.alt)}`:''}</div>`:''}
+</div></div>`).join('')}</div>`;
+}
 function mapUrl(query){
 return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
 }
@@ -1356,6 +1429,7 @@ card.innerHTML = `
 </div>
 <div class="day-body">
 ${d.body.map(b=>`<h4>${b.h}</h4><ul>${b.items.map(it=>`<li>${it}</li>`).join('')}</ul>`).join('')}
+${mealsHtml(d.iso)}
 ${d.maps && d.maps.length ? `<h4>📍 地圖</h4><ul class="map-links">${d.maps.map(m=>`<li><a href="${mapUrl(m.query)}" target="_blank" rel="noopener">📍 ${m.label}</a>${grabBtn(m.query)}</li>`).join('')}</ul>` : ''}
 <div class="hotel-line">🏨 ${d.hotel}</div>
 ${d.cost?`<div class="hotel-line">💰 ${d.cost}</div>`:''}
@@ -1839,7 +1913,7 @@ const pocketItems = [
 {id:'f3', cat:'food', type:'pho', name:'Phở Thìn Lò Đúc', zh:'爐鑄街 Thìn 河粉', desc:'招牌是大火快炒過的牛肉河粉，一碗約 10 萬越盾', hours:'05:00–22:00', sched:{all:[['05:00','22:00']]}, warn:'找到的店家頁面評論很少，評分和時間僅供參考', lat:21.0181509, lng:105.8553388, query:'Pho Thin 13 Lo Duc Hanoi'},
 {id:'f4', cat:'food', type:'bun', name:'Bún chả Hương Liên', zh:'香蓮烤肉米線', rating:4.1, count:'1.3 萬', desc:'歐巴馬吃過的那間，有「歐巴馬套餐」（越南航空也推薦）', hours:'08:00–20:00', sched:{all:[['08:00','20:00']]}, warn:'離古街較遠，建議叫 Grab', lat:21.0181373, lng:105.8538926, query:'Bun Cha Huong Lien 24 Le Van Huu Hanoi'},
 {id:'f5', cat:'food', type:'bun', name:'Bún Chả Đắc Kim', zh:'德金烤肉米線', rating:3.9, count:'8,800', desc:'米其林推薦，份量大、要跟別人併桌', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, trip:'Bún Chả Đắc Kim', lat:21.0322493, lng:105.8482095, query:'Bun Cha Dac Kim 1 Hang Manh Hanoi'},
-{id:'f6', cat:'food', type:'chaca', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'薑黃醃魚現場煎，加大量蒔蘿和蔥', hours:null, warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca Thang Long 21 Duong Thanh Hanoi'},
+{id:'f6', cat:'food', type:'chaca', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'米其林必比登，薑黃醃魚桌邊現煎，加大量蒔蘿和蔥・6B Đường Thành', hours:'11:00–21:30', sched:{all:[['11:00','21:30']]}, warn:'同一條街有好幾家，認明 6B；會噴油，不要穿白衣服', query:'Cha Ca Thang Long 6B Duong Thanh Hanoi'},
 {id:'f7', cat:'food', type:'chaca', name:'Chả Cá Lã Vọng', zh:'羅望烤魚', desc:'百年烤魚老店，河內烤魚的代表', hours:null, warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca La Vong 14 Cha Ca Hanoi'},
 {id:'f8', cat:'food', type:'snack', name:'Bánh Mì 25', zh:'25 號法國麵包', rating:4.5, count:'1.8 萬', desc:'外酥內軟，選擇多，約 5 萬越盾', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, trip:'Bánh Mì 25', lat:21.036113, lng:105.848577, query:'Banh Mi 25 Hang Ca Hanoi'},
 {id:'f9', cat:'food', type:'snack', name:'Bánh Cuốn Bà Hoành', zh:'橫婆粉卷', rating:4.1, count:'2,700', desc:'越南蒸粉卷早餐，本地人很多（越南航空也推薦）', hours:'06:00–20:00', sched:{all:[['06:00','20:00']]}, lat:21.0135762, lng:105.8495642, query:'Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi'},
@@ -1979,7 +2053,7 @@ ${p.rating?`<div class="pocket-rating">⭐ ${p.rating} <span class="cnt">（${p.
 ${hoursLine(p)}
 <div class="pocket-desc">${p.desc}</div>
 ${p.warn?`<div class="pocket-warn">⚠️ ${p.warn}</div>`:''}
-${p.trip?`<span class="pocket-trip">已排進行程</span>`:''}
+${p.trip||mealQueries.has(p.query)?`<span class="pocket-trip">已排進行程</span>`:''}
 <div class="pocket-links"><a href="${gmapUrl(p)}" target="_blank" rel="noopener">📍 Google Map</a>${showMap?`<a href="#" data-show="${p.id}">🗺 在地圖上看</a>`:''}${grabBtn(p.query)}</div>
 </div>`;
 group.appendChild(row);
@@ -2055,7 +2129,7 @@ if(btn) btn.click();
 function buildSearchIndex(){
 const idx = [];
 days.forEach((d,i)=>{
-const parts = [d.date, d.title, d.loc, d.hotel, d.cost, d.note, ...d.body.flatMap(b=>[b.h, ...b.items])].filter(Boolean);
+const parts = [d.date, d.title, d.loc, d.hotel, d.cost, d.note, ...d.body.flatMap(b=>[b.h, ...b.items]), ...(meals[d.iso]||[]).flatMap(m=>[m.t, m.dish, m.vi, m.name, m.note, m.alt&&m.alt.dish, m.alt&&m.alt.name])].filter(Boolean);
 idx.push({cat:'行程', title:`${d.date}　${d.title}`, sub:d.loc, text:parts.join(' '), go:()=>{
 goToTab('itinerary');
 const card = document.getElementById('day-'+i);
