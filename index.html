@@ -708,6 +708,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 .pocket-desc{font-size:13px;color:var(--ink);margin-top:4px;line-height:1.5;}
 .pocket-warn{font-size:12px;color:var(--rust-deep);margin-top:4px;}
 .pocket-trip{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--sky-deep);padding:1px 8px;border-radius:10px;margin-top:5px;}
+.pocket-hotel{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#C2477A;padding:1px 8px;border-radius:10px;margin:5px 4px 0 0;}
 .pocket-links{display:flex;gap:14px;margin-top:6px;font-size:12.5px;}
 .pocket-links a{color:var(--sky-deep);text-decoration:none;font-weight:600;}
 .pocket-hours{font-size:12.5px;color:var(--ink);margin-top:4px;line-height:1.5;}
@@ -836,13 +837,14 @@ transition:opacity .2s, transform .2s;z-index:50;}
 
 <!-- ================= POCKET LIST ================= -->
 <section class="panel" id="panel-pocket">
-<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點，以及住宿附近高評分的越式洗頭（gội đầu dưỡng sinh）店。⭐ 是 Google 評分（2026/12/6、12/12、12/16 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
+<div class="pocket-intro">Lily's Travel〈河內新手懶人包〉、越南航空〈河內美食指南〉等來源推薦的美食、咖啡和購物點，樂沙托飯店給的街頭小吃清單（標「🏨 樂沙托飯店推薦」），以及住宿附近高評分的越式洗頭（gội đầu dưỡng sinh）店。⭐ 是 Google 評分（2026/12/6、12/12、12/16、12/23 查詢），括號是評論數；🕒 旁的營業狀態依河內當地時間顯示。打勾記錄去過哪些。</div>
 <div class="pocket-filter">
 <button data-cat="all" class="active">全部</button>
 <button data-cat="food">🍜 美食</button>
 <button data-cat="cafe">☕ 咖啡</button>
 <button data-cat="shop">🛍 購物</button>
 <button data-cat="spa">💆 洗頭按摩</button>
+<button data-cat="hotel">🏨 樂沙托推薦</button>
 </div>
 <div class="pocket-filter food-type-filter" id="foodTypeFilter"></div>
 <div id="pocketContainer"></div>
@@ -1024,7 +1026,7 @@ transition:opacity .2s, transform .2s;z-index:50;}
 </main>
 
 <footer style="text-align:center;font-size:11px;color:var(--ink-soft);padding:8px 0 12px;">
-行程手冊 v1.13 ・ 更新於 2026-12-19 13:50（台北時間）
+行程手冊 v1.14 ・ 更新於 2026-12-23 17:18（台北時間）
 </footer>
 
 <script>
@@ -1360,7 +1362,19 @@ const GRAB = {
 "Cha ca Ha Thanh 32A Nguyen Van Huyen Cau Giay": "Chả cá Hà Thành, 32A Nguyễn Văn Huyên, Cầu Giấy, Hà Nội",
 "Ta Hien Street Hanoi": "Phố Tạ Hiện, Hoàn Kiếm, Hà Nội",
 "Tong Duy Tan Street Hanoi": "Phố Tống Duy Tân, Hoàn Kiếm, Hà Nội",
-"Gam Cau Street Hanoi": "Phố Gầm Cầu, Hoàn Kiếm, Hà Nội"
+"Gam Cau Street Hanoi": "Phố Gầm Cầu, Hoàn Kiếm, Hà Nội",
+"Pho Suong 24B Trung Yen Hanoi": "Phở Sướng, 24B Ngõ Trung Yên, Hoàn Kiếm, Hà Nội",
+"Bun Cha Ta 21 Nguyen Huu Huan Hanoi": "Bún Chả Ta, 21 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội",
+"Bun Cha 74 Hang Quat Hanoi": "Bún chả 74 Hàng Quạt, 74 Hàng Quạt, Hoàn Kiếm, Hà Nội",
+"Bun Bo Hue 36 Hang Ca Hanoi": "Bún Bò Huế Hàng Cá, 36 Hàng Cá, Hoàn Kiếm, Hà Nội",
+"Bun Bo Hue O Xuan 5D Quang Trung Hanoi": "Bún bò Huế O Xuân, 5D Quang Trung, Cửa Nam, Hà Nội",
+"Quan 47 Bun Bo Hue 42F Ly Thuong Kiet Hanoi": "Quán 47 Bún Bò Huế, 42F Lý Thường Kiệt, Cửa Nam, Hà Nội",
+"Banh Goi 52 Ly Quoc Su Hanoi": "Cửa hàng bánh gối Lý Quốc Sư, 52 Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
+"Banh Cuon Phuong 68 Hang Cot Hanoi": "Bánh Cuốn Phượng, 68 Hàng Cót, Hoàn Kiếm, Hà Nội",
+"Banh xeo nem cuon 22 Hang Bo Hanoi": "Bánh xèo Nem cuốn, 22 Hàng Bồ, Hoàn Kiếm, Hà Nội",
+"Bami Bread 98 Hang Bac Hanoi": "Bami Bread, 98 Hàng Bạc, Hoàn Kiếm, Hà Nội",
+"Banh mi Pho 64 Duong Thanh Hanoi": "Bánh mì Phố, 64 Đường Thành, Hoàn Kiếm, Hà Nội",
+"Hoa Beo 17 To Tich Hanoi": "Sinh tố Hoa Béo, 17 Tố Tịch, Hoàn Kiếm, Hà Nội"
 };
 function grabText(q){ return q ? (GRAB[q] || '') : ''; }
 function escAttr(t){ return t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
@@ -1630,7 +1644,7 @@ pocketItems.forEach(p=>{
 if(p.trip || p.lat==null) return;
 const marker = L.circleMarker([p.lat, p.lng], {radius:7, color:'#C2477A', weight:3, fillColor:'#FBF7EE', fillOpacity:1}).addTo(tripMap);
 marker.bindPopup(
-`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}${p.type&&foodTypeLabel[p.type]?' · '+foodTypeLabel[p.type]:''}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}${p.hours?`<div class="popup-note">🕒 ${p.hours}</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a>${grabBtn(p.query)}</div>${grabText(p.query)?`<div class="popup-grab">${grabText(p.query)}</div>`:''}`
+`<div class="popup-day">口袋名單 · ${pocketCatLabel[p.cat]}${p.type&&foodTypeLabel[p.type]?' · '+foodTypeLabel[p.type]:''}${p.hotel?' · 🏨 樂沙托飯店推薦':''}</div><div class="popup-title">${p.name}</div>${p.rating?`<div class="popup-note">⭐ ${p.rating}（${p.count}）</div>`:''}${p.hours?`<div class="popup-note">🕒 ${p.hours}</div>`:''}<div class="popup-note">${p.desc}</div><div class="popup-note" style="margin-top:6px;"><a href="${gmapUrl(p)}" target="_blank" rel="noopener" style="color:var(--sky-deep);">📍 在 Google Map 開啟</a>${grabBtn(p.query)}</div>${grabText(p.query)?`<div class="popup-grab">${grabText(p.query)}</div>`:''}`
 );
 marker.regionTag = 'hanoi';
 marker.kindTag = 'pocket';
@@ -1908,14 +1922,14 @@ const pocketItems = [
 {id:'h5', cat:'spa', name:'HIÊN Vietnamese Wellness Spa', zh:'HIÊN 越式養生 Spa', rating:4.9, count:'386', desc:'離 Eliana 約 200m，同一條街。新開的店，乾淨、員工英文好；有洗頭＋臉部護理組合', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.032503, lng:105.8543682, query:'HIEN Vietnamese Wellness Spa 86 Nguyen Huu Huan Hanoi'},
 {id:'h6', cat:'spa', name:'Monie Spa', zh:'Monie 養生洗頭', rating:4.9, count:'1,000', desc:'離 Eliana 約 250m。洗頭、腳底、肩頸按摩都有，開到凌晨 1 點', hours:'10:00–01:00', sched:{all:[['10:00','25:00']]}, lat:21.0331464, lng:105.8523306, query:'Monie Spa 36 Gia Ngu Hanoi'},
 // 美食
-{id:'f1', cat:'food', type:'pho', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條', hours:'06:00–21:45（週一、四到 21:00）', sched:{all:[['06:00','21:45']],1:[['06:00','21:00']],4:[['06:00','21:00']]}, lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
-{id:'f2', cat:'food', type:'pho', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜（越南航空也推薦）', hours:'06:00–11:00、17:00–21:30', sched:{all:[['06:00','11:00'],['17:00','21:30']]}, trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
+{id:'f1', hotel:true, cat:'food', type:'pho', name:'Phở 10 Lý Quốc Sư', zh:'李國師街 10 號河粉', rating:4.1, count:'1.3 萬', desc:'經典牛肉河粉，常排隊，推薦加點油條', hours:'06:00–21:45（週一、四到 21:00）', sched:{all:[['06:00','21:45']],1:[['06:00','21:00']],4:[['06:00','21:00']]}, lat:21.0304701, lng:105.84876, query:'Pho 10 Ly Quoc Su Hanoi'},
+{id:'f2', hotel:true, cat:'food', type:'pho', name:'Phở Gia Truyền Bát Đàn', zh:'八旦街家傳河粉', rating:4.3, count:'5,800', desc:'排隊名店，湯頭清甜（越南航空也推薦）', hours:'06:00–11:00、17:00–21:30', sched:{all:[['06:00','11:00'],['17:00','21:30']]}, trip:'Phở Bát Đàn', lat:21.0336237, lng:105.8465147, query:'Pho Gia Truyen 49 Bat Dan Hanoi'},
 {id:'f3', cat:'food', type:'pho', name:'Phở Thìn Lò Đúc', zh:'爐鑄街 Thìn 河粉', desc:'招牌是大火快炒過的牛肉河粉，一碗約 10 萬越盾', hours:'05:00–22:00', sched:{all:[['05:00','22:00']]}, warn:'找到的店家頁面評論很少，評分和時間僅供參考', lat:21.0181509, lng:105.8553388, query:'Pho Thin 13 Lo Duc Hanoi'},
-{id:'f4', cat:'food', type:'bun', name:'Bún chả Hương Liên', zh:'香蓮烤肉米線', rating:4.1, count:'1.3 萬', desc:'歐巴馬吃過的那間，有「歐巴馬套餐」（越南航空也推薦）', hours:'08:00–20:00', sched:{all:[['08:00','20:00']]}, warn:'離古街較遠，建議叫 Grab', lat:21.0181373, lng:105.8538926, query:'Bun Cha Huong Lien 24 Le Van Huu Hanoi'},
-{id:'f5', cat:'food', type:'bun', name:'Bún Chả Đắc Kim', zh:'德金烤肉米線', rating:3.9, count:'8,800', desc:'米其林推薦，份量大、要跟別人併桌', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, trip:'Bún Chả Đắc Kim', lat:21.0322493, lng:105.8482095, query:'Bun Cha Dac Kim 1 Hang Manh Hanoi'},
-{id:'f6', cat:'food', type:'chaca', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'米其林必比登，薑黃醃魚桌邊現煎，加大量蒔蘿和蔥・6B Đường Thành', hours:'11:00–21:30', sched:{all:[['11:00','21:30']]}, warn:'同一條街有好幾家，認明 6B；會噴油，不要穿白衣服', query:'Cha Ca Thang Long 6B Duong Thanh Hanoi'},
+{id:'f4', hotel:true, cat:'food', type:'bun', name:'Bún chả Hương Liên', zh:'香蓮烤肉米線', rating:4.1, count:'1.3 萬', desc:'歐巴馬吃過的那間，有「歐巴馬套餐」（越南航空也推薦）', hours:'08:00–20:00', sched:{all:[['08:00','20:00']]}, warn:'離古街較遠，建議叫 Grab', lat:21.0181373, lng:105.8538926, query:'Bun Cha Huong Lien 24 Le Van Huu Hanoi'},
+{id:'f5', hotel:true, cat:'food', type:'bun', name:'Bún Chả Đắc Kim', zh:'德金烤肉米線', rating:3.9, count:'8,800', desc:'米其林推薦，份量大、要跟別人併桌', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, trip:'Bún Chả Đắc Kim', lat:21.0322493, lng:105.8482095, query:'Bun Cha Dac Kim 1 Hang Manh Hanoi'},
+{id:'f6', hotel:true, cat:'food', type:'chaca', name:'Chả Cá Thăng Long', zh:'昇龍烤魚', desc:'米其林必比登，薑黃醃魚桌邊現煎，加大量蒔蘿和蔥・6B Đường Thành', hours:'11:00–21:30', sched:{all:[['11:00','21:30']]}, warn:'飯店清單寫 17-19-21 Đường Thành，跟這裡的 6B 不同；12/23 查 Google，Đường Thành 上找不到這家，只有 17A Chả Cá 的同名店（⭐4.0，112 則，離樂沙托約 300m），出發前先確認。會噴油，不要穿白衣服', query:'Cha Ca Thang Long 6B Duong Thanh Hanoi'},
 {id:'f7', cat:'food', type:'chaca', name:'Chả Cá Lã Vọng', zh:'羅望烤魚', desc:'百年烤魚老店，河內烤魚的代表', hours:null, warn:'還沒確認正確位置，請用 Google Map 搜尋', query:'Cha Ca La Vong 14 Cha Ca Hanoi'},
-{id:'f8', cat:'food', type:'snack', name:'Bánh Mì 25', zh:'25 號法國麵包', rating:4.5, count:'1.8 萬', desc:'外酥內軟，選擇多，約 5 萬越盾', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, trip:'Bánh Mì 25', lat:21.036113, lng:105.848577, query:'Banh Mi 25 Hang Ca Hanoi'},
+{id:'f8', hotel:true, cat:'food', type:'snack', name:'Bánh Mì 25', zh:'25 號法國麵包', rating:4.5, count:'1.8 萬', desc:'外酥內軟，選擇多，約 5 萬越盾', hours:'07:00–21:00', sched:{all:[['07:00','21:00']]}, trip:'Bánh Mì 25', lat:21.036113, lng:105.848577, query:'Banh Mi 25 Hang Ca Hanoi'},
 {id:'f9', cat:'food', type:'snack', name:'Bánh Cuốn Bà Hoành', zh:'橫婆粉卷', rating:4.1, count:'2,700', desc:'越南蒸粉卷早餐，本地人很多（越南航空也推薦）', hours:'06:00–20:00', sched:{all:[['06:00','20:00']]}, lat:21.0135762, lng:105.8495642, query:'Banh Cuon Ba Hoanh 66 To Hien Thanh Hanoi'},
 {id:'f10', cat:'food', type:'bun', name:'Bún Đậu Mắm Tôm Hàng Khay', zh:'盒街蝦醬炸豆腐米線', rating:3.8, count:'77', desc:'一大盤約 4 萬越盾，在巷子裡', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, warn:'蝦醬味道很重，不敢吃可以請老闆換醬', lat:21.025435, lng:105.8522245, query:'Bun Dau Hang Khay 27B Hang Khay Hanoi'},
 {id:'f11', cat:'food', type:'snack', name:'Xôi Yến', zh:'燕糯米飯', rating:4.0, count:'4,700', desc:'就在江咖啡旁邊，份量大，兩人分一份剛好', hours:'06:30–24:00', sched:{all:[['06:30','24:00']]}, lat:21.0337304, lng:105.85452, query:'Xoi Yen 35B Nguyen Huu Huan Hanoi'},
@@ -1926,20 +1940,20 @@ const pocketItems = [
 {id:'f16', cat:'food', type:'viet', name:'MẸT Vietnamese Restaurant 2', zh:'MẸT 越南菜＆蔬食（2 號店）', rating:4.9, count:'3.2 萬', desc:'老城區的越南菜，也有蔬食菜單，約 10–20 萬越盾一人；服務生會教你怎麼包、怎麼吃，推薦坐二樓陽台', hours:'10:00–22:30', sched:{all:[['10:00','22:30']]}, lat:21.0327784, lng:105.850361, query:'MET Vietnamese Restaurant Vegetarian Met 2 42 Luong Van Can Hanoi'},
 {id:'f17', cat:'food', type:'viet', name:'Tầm Vị', zh:'尋味（米其林一星）', rating:4.0, count:'4,600', desc:'米其林一星，但價位親民的北越家常菜，老宅氣氛；推薦焦糖滷肉、炸春捲、蟹肉湯，兩人可點套餐', hours:'11:00–14:30、17:00–21:50', sched:{all:[['11:00','14:30'],['17:00','21:50']]}, warn:'很熱門，建議先訂位；在文廟附近，離古街約 10 分鐘車程', lat:21.0290273, lng:105.8394556, query:'Tam Vi 4b Yen The Hanoi'},
 {id:'f18', cat:'food', type:'fine', name:'Gia', zh:'米其林一星套餐', rating:4.4, count:'540', desc:'米其林一星的越南創意料理，約 12 道菜的套餐，大量用越南香草；適合想特別慶祝的一餐', hours:'週二～四 18:00–21:00、週五～六 11:30–13:30＋18:00–21:00', sched:{all:[['18:00','21:00']],5:[['11:30','13:30'],['18:00','21:00']],6:[['11:30','13:30'],['18:00','21:00']],0:[],1:[]}, warn:'週日、週一公休（12/27、12/28）；價位高，一定要事先訂位', lat:21.027329, lng:105.83591, query:'Gia Restaurant 61 Van Mieu Hanoi'},
-{id:'f19', cat:'food', type:'pho', name:'Phở Gà Nguyệt', zh:'月雞肉河粉', rating:4.4, count:'3,800', desc:'連續四年米其林必比登的雞肉河粉，湯頭清爽；也有乾拌版（phở gà trộn），一碗約 5–6 萬越盾', hours:'06:30–24:00', sched:{all:[['06:30','24:00']]}, warn:'塑膠小板凳、併桌，只收現金', lat:21.0301175, lng:105.8476362, query:'Pho Ga Nguyet 5b Phu Doan Hanoi'},
-{id:'f20', cat:'food', type:'snack', name:'Bánh Cuốn Thanh Vân', zh:'清雲家傳粉卷', rating:4.3, count:'860', desc:'米其林推薦的蒸粉卷，皮薄軟、包豬肉和木耳，沾醬很香；適合當早餐', hours:'07:00–13:30、17:00–21:00', sched:{all:[['07:00','13:30'],['17:00','21:00']]}, lat:21.0361078, lng:105.8469777, query:'Banh Cuon Gia Truyen Thanh Van 14 Hang Ga Hanoi'},
+{id:'f19', hotel:true, cat:'food', type:'pho', name:'Phở Gà Nguyệt', zh:'月雞肉河粉', rating:4.4, count:'3,800', desc:'連續四年米其林必比登的雞肉河粉，湯頭清爽；也有乾拌版（phở gà trộn），一碗約 5–6 萬越盾', hours:'06:30–24:00', sched:{all:[['06:30','24:00']]}, warn:'塑膠小板凳、併桌，只收現金', lat:21.0301175, lng:105.8476362, query:'Pho Ga Nguyet 5b Phu Doan Hanoi'},
+{id:'f20', hotel:true, cat:'food', type:'snack', name:'Bánh Cuốn Thanh Vân', zh:'清雲家傳粉卷', rating:4.3, count:'860', desc:'米其林推薦的蒸粉卷，皮薄軟、包豬肉和木耳，沾醬很香；適合當早餐', hours:'07:00–13:30、17:00–21:00', sched:{all:[['07:00','13:30'],['17:00','21:00']]}, lat:21.0361078, lng:105.8469777, query:'Banh Cuon Gia Truyen Thanh Van 14 Hang Ga Hanoi'},
 {id:'f21', cat:'food', type:'chaca', name:'Chả Cá Anh Vũ', zh:'阿武烤魚', rating:4.6, count:'690', desc:'本地人很多的河內烤魚（chả cá），桌邊煎薑黃魚片配蒔蘿和蔥（越南航空也推薦）', hours:'10:30–14:30、17:00–21:30', sched:{all:[['10:30','14:30'],['17:00','21:30']]}, warn:'在 Giảng Võ 分店，離古街約 15 分鐘車程；店裡通風普通，衣服會有味道', lat:21.0267721, lng:105.824115, query:'Cha Ca Anh Vu 120K1 Giang Vo Hanoi'},
 {id:'f22', cat:'food', type:'bun', name:'Tuyết Bún Chả 34', zh:'雪烤肉米線 34 號', rating:4.1, count:'740', desc:'很多人心中河內最好吃的烤肉米線，肉給很多、湯頭清爽不油，一份約 6 萬越盾（越南航空也推薦）', hours:'08:30–17:30', sched:{all:[['08:30','17:30']]}, warn:'傍晚 5 點半就關；週末本地人多，只收現金', lat:21.0413524, lng:105.8472754, query:'Tuyet Bun Cha 34 Nguyen Trung Truc Hanoi'},
 {id:'f23', cat:'food', type:'viet', name:'Quán Ăn Ngon', zh:'好吃餐館', rating:4.4, count:'6,600', desc:'法式老洋房裡集合各地越南小吃，菜單有照片好點，一次吃到很多種；米其林推薦', hours:'06:30–22:00', sched:{all:[['06:30','22:00']]}, warn:'用餐尖峰（12–14 點、18–20 點）很擠，可能要等', lat:21.0263017, lng:105.8433763, query:'Quan An Ngon 18 Phan Boi Chau Hanoi'},
 {id:'f24', cat:'food', type:'veg', name:'Ưu Đàm Chay', zh:'優曇素食', rating:4.4, count:'2,700', desc:'法式殖民老宅裡的越南蔬食，菜單像食譜書，佛寺般的安靜氣氛，不吃素的人也會喜歡', hours:'10:00–22:00', sched:{all:[['10:00','22:00']]}, lat:21.0187037, lng:105.8481346, query:'Uu Dam Chay 55 Nguyen Du Hanoi'},
-{id:'f25', cat:'food', type:'bun', name:'Bún Bò Nam Bộ Bách Phương', zh:'南部牛肉拌米線', rating:4.5, count:'8,000', desc:'老城區排隊名店，招牌南部牛肉拌米線（約 7.5 萬越盾），拌勻底部醬汁再加檸檬；炸春捲也推', hours:'07:30–22:30', sched:{all:[['07:30','22:30']]}, lat:21.0321585, lng:105.8469112, query:'Bun Bo Nam Bo 73 Hang Dieu Hanoi'},
+{id:'f25', hotel:true, cat:'food', type:'bun', name:'Bún Bò Nam Bộ Bách Phương', zh:'南部牛肉拌米線', rating:4.5, count:'8,000', desc:'老城區排隊名店，招牌南部牛肉拌米線（約 7.5 萬越盾），拌勻底部醬汁再加檸檬；炸春捲也推', hours:'07:30–22:30', sched:{all:[['07:30','22:30']]}, lat:21.0321585, lng:105.8469112, query:'Bun Bo Nam Bo 73 Hang Dieu Hanoi'},
 {id:'f26', cat:'food', type:'viet', name:'Madame Hiền', zh:'賢夫人越南餐廳', rating:4.3, count:'1,800', desc:'老洋房裡的精緻越南菜，有冷氣、環境安靜；推柚子沙拉、春捲，份量大', hours:'11:00–21:30', sched:{all:[['11:00','21:30']]}, lat:21.0327024, lng:105.8537627, query:'Madame Hien 48 Hang Be Hanoi'},
 {id:'f27', cat:'food', type:'pho', name:'Phở Cuốn Hưng Bền', zh:'河粉卷（五社區）', rating:4.3, count:'1,300', desc:'河內特色河粉卷（phở cuốn），也有炸到膨起來的 phở chiên phồng；本地人多', hours:'09:00–23:00', sched:{all:[['09:00','23:00']]}, warn:'在竹帛湖旁的五社區，離古街約 10 分鐘車程', lat:21.0447157, lng:105.8412237, query:'Pho Cuon Hung Ben 118 Tran Vu Hanoi'},
 {id:'f28', cat:'food', type:'fine', name:'Lamai Garden', zh:'米其林綠星', rating:4.6, count:'160', desc:'米其林綠星，自家菜園的季節食材做成套餐，只有約 14 個座位，小花園很浪漫', hours:'週一～四 18:00–23:30、週五 11:00–15:00＋18:00–23:30', sched:{all:[['18:00','23:30']],5:[['11:00','15:00'],['18:00','23:30']],6:[],0:[]}, warn:'週六、週日公休（12/26、12/27）；價位高，要先訂位；在西湖區，需叫 Grab', lat:21.0662366, lng:105.8356777, query:'Lamai Garden 36B De Quai Hanoi'},
 {id:'f29', cat:'food', type:'fine', name:'MÀU', zh:'越式創意小酒館', rating:4.7, count:'340', desc:'2026 年新進米其林推薦，越南食材做成的創意料理，適合約會晚餐', hours:'11:00–14:00、18:00–24:00', sched:{all:[['11:00','14:00'],['18:00','24:00']]}, warn:'價位偏高、份量偏小', lat:21.0297086, lng:105.8370224, query:'MAU 5 Van Mieu Hanoi'},
 {id:'f30', cat:'food', type:'viet', name:'Chim Sáo', zh:'八哥鳥北越菜', rating:4.3, count:'340', desc:'老房子裡的北越家常菜，菜單很長，有很多一般觀光餐廳吃不到的菜；份量大，兩人點 3–4 道就夠', hours:null, warn:'營業時間未確認，建議先訂位；白飯會最後才上，要先點', lat:21.0147937, lng:105.8520027, query:'Chim Sao 65 Ngo Hue Hanoi'},
 {id:'f31', cat:'food', type:'seafood', name:'Sen Tây Hồ', zh:'西湖蓮花庭園自助餐', rating:4.2, count:'1.9 萬', desc:'河內最大的吃到飽，超過 200 道菜：螃蟹、生蠔、生魚片、炭烤、甜點，園區有蓮花池。成人午餐平日 42 萬／週末 49 萬越盾，晚餐平日 49 萬／週末 51 萬（未含 10% VAT 和飲料）。週末建議前 1–2 天打 1900 6607 訂位；離 Lotte Mall West Lake 很近，12/27 可順路吃午餐', hours:'平日 11:00–14:00、18:00–22:00；週末 10:30–14:30、17:30–22:30', sched:{all:[['11:00','14:00'],['18:00','22:00']],6:[['10:30','14:30'],['17:30','22:30']],0:[['10:30','14:30'],['17:30','22:30']]}, warn:'週末晚上很吵很擠，海鮮一上桌要用搶的；河內有好幾家叫 Sen 的店（例如 Maison Sen），叫車要說 614 Lạc Long Quân', lat:21.0743961, lng:105.8152393, query:'Sen Tay Ho Buffet 614 Lac Long Quan Hanoi'},
-{id:'f32', cat:'food', type:'pho', name:'Phở Thìn Bờ Hồ', zh:'湖邊 Thìn 河粉', rating:4.2, count:'3,740', desc:'招牌炒過的牛肉河粉，肉給很多，一碗約 10 萬越盾；店面有好幾層・19 Hàng Vôi（越南航空推薦）', hours:'06:30–22:00', sched:{all:[['06:30','22:00']]}, warn:'越南航空寫的是舊地址 61 Đinh Tiên Hoàng，Google 上已搬到 19 Hàng Vôi（還劍湖東邊）', src:'越南航空', lat:21.0301603, lng:105.8566046, query:'Pho Thin Bo Ho 19 Hang Voi Hanoi'},
+{id:'f32', hotel:true, cat:'food', type:'pho', name:'Phở Thìn Bờ Hồ', zh:'湖邊 Thìn 河粉', rating:4.2, count:'3,740', desc:'招牌炒過的牛肉河粉，肉給很多，一碗約 10 萬越盾；店面有好幾層・19 Hàng Vôi（越南航空推薦）', hours:'06:30–22:00', sched:{all:[['06:30','22:00']]}, warn:'越南航空和飯店清單寫的是舊地址 61 Đinh Tiên Hoàng，Google 上已搬到 19 Hàng Vôi（還劍湖東邊）', src:'越南航空', lat:21.0301603, lng:105.8566046, query:'Pho Thin Bo Ho 19 Hang Voi Hanoi'},
 {id:'f33', cat:'food', type:'snack', name:'Bánh Mì Bà Dần', zh:'但婆法國麵包', rating:3.8, count:'220', desc:'傳統口味肝醬很多，約 3–5 萬越盾；可以坐著吃・34 Lò Sũ（越南航空推薦）', hours:'Google 顯示 24 小時', sched:{all:[['00:00','24:00']]}, warn:'沒有冷氣；24 小時營業是 Google 資料，晚上去前最好再確認', src:'越南航空', lat:21.0314677, lng:105.8550279, query:'Banh My Ba Dan 34 Lo Su Hanoi'},
 {id:'f34', cat:'food', type:'snack', name:'Bánh Mì Đức Long', zh:'德隆土耳其烤肉法國麵包', rating:4.3, count:'652', desc:'土耳其烤肉（豬肉）夾法國麵包，份量超大，約 4.5 萬越盾；老城區人氣店・5 Lương Ngọc Quyến（越南航空推薦）', hours:'10:00–23:00', sched:{all:[['10:00','23:00']]}, src:'越南航空', lat:21.0348238, lng:105.8536967, query:'Banh My Duc Long Kebab 5 Luong Ngoc Quyen Hanoi'},
 {id:'f35', cat:'food', type:'snack', name:'Bánh Cuốn Hồng Anh', zh:'紅英熱粉卷', rating:4.9, count:'703', desc:'現做的蒸粉卷早餐，皮薄、份量大，有英文菜單；點「全部配料」最划算・37D Hàng Vải（越南航空推薦）', hours:'06:00–14:00', sched:{all:[['06:00','14:00']]}, warn:'下午 2 點就收', src:'越南航空', lat:21.0355712, lng:105.846262, query:'Banh cuon nong Hong Anh 37D Hang Vai Hanoi'},
@@ -1962,8 +1976,25 @@ const pocketItems = [
 {id:'f52', cat:'food', type:'street', name:'Phố Tống Duy Tân', zh:'宋維新美食街', desc:'整條街都是餐廳和小吃，離還劍湖約 1.4 km（越南航空推薦）', hours:null, src:'越南航空', lat:21.0293569, lng:105.8436357, query:'Tong Duy Tan Street Hanoi'},
 {id:'f53', cat:'food', type:'street', name:'Phố Gầm Cầu', zh:'橋下美食街', desc:'鐵路橋下一整排燒烤、火鍋，離還劍湖約 3.1 km（越南航空推薦）', hours:null, src:'越南航空', lat:21.0395309, lng:105.8488009, query:'Gam Cau Street Hanoi'},
 {id:'f54', cat:'food', type:'western', name:"Pizza 4P's Tràng Tiền", zh:'4P\'s 披薩（長錢街店）', rating:4.9, count:'2.7 萬', desc:'越南超紅的日式窯烤披薩，離 Eliana 約 1 km、在歌劇院附近。必點布拉塔起司披薩（可點半半：帕瑪火腿芝麻葉＋照燒牛）、蟹肉番茄奶油義大利麵，配自家 IPA 啤酒；兩人點一個半半披薩＋一份麵＋兩杯飲料剛好，每人約台幣 350–600（2p4c 部落格推薦）・43 Tràng Tiền', hours:'11:00–23:00', sched:{all:[['11:00','23:00']]}, warn:'一定要先訂位：官網或 Google Map 就能訂，不用越南電話，建議提早 3–7 天。沒訂位常要等 1–2 小時，週五和週末晚上會客滿', src:'2p4c', lat:21.0249846, lng:105.8542127, query:"Pizza 4P's 43 Trang Tien Hanoi"},
+// 樂沙托飯店街頭小吃清單（2026/12/23 查 Google；其他飯店推薦已在上面，標 hotel:true）
+{id:'f60', hotel:true, cat:'food', type:'pho', name:'Phở Sướng', zh:'暢河粉（巷弄牛肉河粉）', rating:4.4, count:'2,455', desc:'離樂沙托約 450m，藏在小巷裡的牛肉河粉，評論說湯頭鮮又清、上菜快；可加油條，飯店估 2–3 美元・24B Ngõ Trung Yên', hours:'05:30–12:00、17:00–21:30（週末 05:00 開門，週一到 21:00）', sched:{all:[['05:30','12:00'],['17:00','21:30']],1:[['05:30','12:00'],['17:00','21:00']],6:[['05:00','12:00'],['17:00','21:30']],0:[['05:00','12:00'],['17:00','21:30']]}, warn:'中午 12 點到傍晚 5 點休息', lat:21.0334599, lng:105.8521462, query:'Pho Suong 24B Trung Yen Hanoi'},
+{id:'f61', hotel:true, cat:'food', type:'pho', name:'Phở Cường', zh:'強河粉（已歇業）', desc:'飯店清單上的牛肉河粉・23 Hàng Muối', hours:'Google 顯示永久歇業', warn:'不要白跑：Google 上 23 Hàng Muối 這家（Phở Mạnh Cường，⭐4.2，947 則）已永久歇業。同名的「Phở Cường 23 Hàng Muối」（⭐3.9）在紅河對岸 61 Cổ Linh，很遠', query:'Pho Cuong 23 Hang Muoi Hanoi'},
+{id:'f62', hotel:true, cat:'food', type:'bun', name:'Bún Chả Ta', zh:'Ta 烤肉米線', rating:4.4, count:'5,565', desc:'跟 Eliana 同一條街。評論說烤肉有炭香又嫩、份量大，海鮮和雞肉炸春捲也受歡迎，全餐約 12 萬越盾；樓上有座位・21 Nguyễn Hữu Huân', hours:'08:00–22:00', sched:{all:[['08:00','22:00']]}, warn:'生意很好，用餐時間服務比較匆忙', lat:21.0343417, lng:105.854475, query:'Bun Cha Ta 21 Nguyen Huu Huan Hanoi'},
+{id:'f63', hotel:true, cat:'food', type:'bun', name:'Bún chả 74 Hàng Quạt', zh:'扇街巷弄烤肉米線', rating:4.2, count:'975', desc:'離樂沙托約 150m，在窄巷裡現場炭烤，只賣烤肉米線，炸春捲也值得加點・74 Hàng Quạt', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, warn:'其他網站寫只賣到下午 2 點，建議中午去最保險；炸春捲會直接上桌，不要的話先說', lat:21.0325441, lng:105.8488354, query:'Bun Cha 74 Hang Quat Hanoi'},
+{id:'f64', hotel:true, cat:'food', type:'bun', name:'Bún Bò Huế Cô Nam', zh:'南姐順化牛肉米線', desc:'順化風味牛肉米線・8 Lò Sũ', hours:null, warn:'Google 上找不到 8 Lò Sũ 這家，可能已搬走或歇業；想吃順化牛肉米線，建議改去 Bún Bò Huế Hàng Cá 或 O Xuân', query:'Bun Bo Hue Co Nam 8 Lo Su Hanoi'},
+{id:'f65', hotel:true, cat:'food', type:'bun', name:'Bún Bò Huế Hàng Cá', zh:'魚街順化牛肉米線', rating:4.4, count:'160', desc:'離樂沙托約 350m，評論說湯頭好喝、氣氛很在地；有豬腳和豬血・36 Hàng Cá', hours:'07:00–14:00', sched:{all:[['07:00','14:00']]}, warn:'下午 2 點就收；位子少，要跟別人併桌', lat:21.0362189, lng:105.8485495, query:'Bun Bo Hue 36 Hang Ca Hanoi'},
+{id:'f66', hotel:true, cat:'food', type:'bun', name:'Bún bò Huế O Xuân', zh:'春姐順化牛肉米線', rating:4.0, count:'1,113', desc:'順化菜選擇多：湯的、乾拌的牛肉米線，還有 bánh bèo 等順化米糕點心・5D Quang Trung', hours:'06:30–21:30', sched:{all:[['06:30','21:30']]}, warn:'離樂沙托約 1 km；有評論說服務慢、會漏單，英文不太通', lat:21.0242386, lng:105.8495202, query:'Bun Bo Hue O Xuan 5D Quang Trung Hanoi'},
+{id:'f67', hotel:true, cat:'food', type:'bun', name:'Quán 47 Bún Bò Huế', zh:'47 號順化牛肉米線', rating:3.0, count:'2', desc:'順化牛肉米線・42F Lý Thường Kiệt', hours:'06:00–14:30、週日公休', sched:{all:[['06:00','14:30']],0:[]}, warn:'可能已歇業：Google 只有 2 則評論，其中一則（約一年前）說店已經不在了；離樂沙托約 1.1 km，不建議專程去', lat:21.0236131, lng:105.8501251, query:'Quan 47 Bun Bo Hue 42F Ly Thuong Kiet Hanoi'},
+{id:'f68', hotel:true, cat:'food', type:'snack', name:'Bánh Gối Lý Quốc Sư', zh:'李國師枕頭餃', rating:4.3, count:'881', desc:'炸得酥脆的枕頭形餃子，包豬肉、香菇和蔬菜；也有炸蝦餅，上菜很快，適合下午點心・52 Lý Quốc Sư', hours:'09:00–21:00', sched:{all:[['09:00','21:00']]}, warn:'有評論說各種炸物內餡都差不多、偏甜，不用一次點太多', lat:21.0293406, lng:105.8492227, query:'Banh Goi 52 Ly Quoc Su Hanoi'},
+{id:'f69', hotel:true, cat:'food', type:'snack', name:'Bánh Cuốn Phượng', zh:'鳳蒸粉卷', rating:4.3, count:'223', desc:'離樂沙托約 400m，在地人的早餐店；粉卷現蒸軟嫩，魚露沾醬清爽，可加肉桂豬肉火腿・68 Hàng Cót', hours:'平日 06:30–12:00、週末 06:30–14:00', sched:{all:[['06:30','12:00']],6:[['06:30','14:00']],0:[['06:30','14:00']]}, warn:'只賣早上到中午', lat:21.0367521, lng:105.8470043, query:'Banh Cuon Phuong 68 Hang Cot Hanoi'},
+{id:'f70', hotel:true, cat:'food', type:'snack', name:'Bánh cuốn 49 Hàng Điếu', zh:'水煙街 49 號粉卷', desc:'蒸粉卷，飯店估 2 美元・49 Hàng Điếu', hours:null, warn:'Google 上找不到 49 號這家；同一條街 27 號的 Bánh cuốn nóng 評價很好（⭐4.9，316 則，開到半夜 12 點，離樂沙托約 100m）', query:'Banh Cuon 49 Hang Dieu Hanoi'},
+{id:'f71', hotel:true, cat:'food', type:'snack', name:'Bánh cuốn Hàng Bè', zh:'筏街粉卷', desc:'蒸粉卷，飯店估 2 美元・51 Hàng Bè', hours:null, warn:'Google 上 51 Hàng Bè 現在是法國麵包店 Bánh Mì 51（⭐4.6，33 則），粉卷店可能已搬走或歇業', query:'Banh Cuon 51 Hang Be Hanoi'},
+{id:'f72', hotel:true, cat:'food', type:'snack', name:'Bánh xèo, Nem cuốn', zh:'簿街越式煎餅', rating:4.0, count:'272', desc:'離樂沙托約 200m，酥脆煎餅包蝦或豬肉，配生菜沾魚露，也有油條和蝦餃；價格很便宜・22 Hàng Bồ', hours:'14:00–19:00', sched:{all:[['14:00','19:00']]}, warn:'只開下午 2 點到 7 點；評價兩極，有人說太油，或煎餅是先做好放涼的', lat:21.0340143, lng:105.849684, query:'Banh xeo nem cuon 22 Hang Bo Hanoi'},
+{id:'f73', hotel:true, cat:'food', type:'snack', name:'Bami Bread', zh:'Bami 法國麵包', rating:4.5, count:'3,130', desc:'離樂沙托約 400m，麵包外酥內軟，現做約 5 分鐘；叉燒起司、肝醬蛋豬肉都有人推・98 Hàng Bạc', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, warn:'座位很少，適合外帶', lat:21.0341543, lng:105.8514288, query:'Bami Bread 98 Hang Bac Hanoi'},
+{id:'f74', hotel:true, cat:'food', type:'snack', name:'Bánh Mì Phố', zh:'Phố 法國麵包（Đường Thành 店）', rating:4.3, count:'1,758', desc:'連鎖法國麵包店，離樂沙托最近的是 64 Đường Thành 這家（約 350m），評分是這家分店的', hours:null, warn:'飯店寫的 61E Hàng Mã 分店在 Google 上找不到，所以改標 Đường Thành 店；12/23 看到的打烊時間是 21:30', lat:21.0305642, lng:105.8474765, query:'Banh mi Pho 64 Duong Thanh Hanoi'},
+{id:'f75', hotel:true, cat:'food', type:'dessert', name:'Hoa Quả Dầm Hoa Béo', zh:'胖花綜合水果冰', rating:4.3, count:'1,666', desc:'離樂沙托約 300m，綜合水果加冰，一碗約 3 萬越盾、料很多；也有芒果椰子雪花冰和榴槤口味，Google 上店名是 Sinh tố Hoa Béo・17 Tố Tịch', hours:'10:00–24:00', sched:{all:[['10:00','24:00']]}, lat:21.032448, lng:105.8503378, query:'Hoa Beo 17 To Tich Hanoi'},
 // 咖啡
-{id:'c1', cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
+{id:'c1', hotel:true, cat:'cafe', name:'Café Giảng', zh:'江咖啡', rating:4.4, count:'1.8 萬', desc:'蛋咖啡創始店，入口在窄巷裡', hours:'07:00–22:30', sched:{all:[['07:00','22:30']]}, trip:'Café Giảng', lat:21.0334664, lng:105.854518, query:'Cafe Giang 39 Nguyen Huu Huan Hanoi'},
 {id:'c2', cat:'cafe', name:'Cafe Đinh', zh:'丁咖啡', rating:4.6, count:'5,000', desc:'江咖啡家族開的，蛋咖啡約 3 萬越盾，要爬窄樓梯', hours:'07:00–22:00', sched:{all:[['07:00','22:00']]}, lat:21.0320036, lng:105.8521694, query:'Cafe Dinh 13 Dinh Tien Hoang Hanoi'},
 {id:'c3', cat:'cafe', name:'Cafe Phố Cổ', zh:'古街咖啡', rating:4.3, count:'3,200', desc:'要穿過一間布店進去，頂樓看得到還劍湖', hours:'08:00–22:30', sched:{all:[['08:00','22:30']]}, lat:21.0322129, lng:105.8510511, query:'Cafe Pho Co 11 Hang Gai Hanoi'},
 {id:'c4', cat:'cafe', name:'Loading T Café', zh:'法式老宅咖啡', rating:4.7, count:'1,900', desc:'法式殖民老宅，很好拍', hours:'08:00–18:00', sched:{all:[['08:00','18:00']]}, warn:'只開到傍晚 6 點', lat:21.0305219, lng:105.8485013, query:'Loading T Cafe 8 Chan Cam Hanoi'},
@@ -2034,8 +2065,9 @@ renderPocket();
 
 function renderPocket(){
 pocketContainer.innerHTML = '';
-['food','cafe','shop','spa'].filter(c=>pocketFilter==='all'||pocketFilter===c).forEach(cat=>{
-const items = pocketItems.filter(p=>p.cat===cat);
+['food','cafe','shop','spa'].filter(c=>pocketFilter==='all'||pocketFilter==='hotel'||pocketFilter===c).forEach(cat=>{
+const items = pocketItems.filter(p=>p.cat===cat && (pocketFilter!=='hotel'||p.hotel));
+if(!items.length) return;
 const done = items.filter(p=>pocketState[p.id]).length;
 const group = document.createElement('div');
 group.className = 'todo-group';
@@ -2053,7 +2085,7 @@ ${p.rating?`<div class="pocket-rating">⭐ ${p.rating} <span class="cnt">（${p.
 ${hoursLine(p)}
 <div class="pocket-desc">${p.desc}</div>
 ${p.warn?`<div class="pocket-warn">⚠️ ${p.warn}</div>`:''}
-${p.trip||mealQueries.has(p.query)?`<span class="pocket-trip">已排進行程</span>`:''}
+${p.hotel?`<span class="pocket-hotel">🏨 樂沙托飯店推薦</span>`:''}${p.trip||mealQueries.has(p.query)?`<span class="pocket-trip">已排進行程</span>`:''}
 <div class="pocket-links"><a href="${gmapUrl(p)}" target="_blank" rel="noopener">📍 Google Map</a>${showMap?`<a href="#" data-show="${p.id}">🗺 在地圖上看</a>`:''}${grabBtn(p.query)}</div>
 </div>`;
 group.appendChild(row);
@@ -2153,7 +2185,7 @@ row.scrollIntoView({behavior:'smooth', block:'center'}); flashEl(row);
 });
 });
 pocketItems.forEach(p=>{
-idx.push({cat:'口袋', title:`${p.name}　${p.zh}`, sub:p.desc, text:[p.name,p.zh,p.desc,p.warn,p.trip,pocketCatLabel[p.cat],foodTypeLabel&&foodTypeLabel[p.type]].filter(Boolean).join(' '), go:()=>{
+idx.push({cat:'口袋', title:`${p.name}　${p.zh}`, sub:p.desc, text:[p.name,p.zh,p.desc,p.warn,p.hotel&&'樂沙托飯店推薦',p.trip,pocketCatLabel[p.cat],foodTypeLabel&&foodTypeLabel[p.type]].filter(Boolean).join(' '), go:()=>{
 goToTab('pocket');
 setPocketFilter('all');
 requestAnimationFrame(()=>{
